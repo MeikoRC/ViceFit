@@ -1,0 +1,2684 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>ViceFit — GTA VI Neon Fitness RPG</title>
+  <meta name="theme-color" content="#06030d" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="ViceFit" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23ff2a85'/%3E%3Cstop offset='100%25' stop-color='%2300f0ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='24' fill='%2306030d' stroke='%2300f0ff' stroke-width='4'/%3E%3Cpath d='M54 16L26 54h21l-4 30 31-40H52l2-28z' fill='url(%23g)'/%3E%3C/svg%3E" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,900;1,800;1,900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Barlow Condensed"', 'sans-serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            vice: {
+              bg: '#06030d',
+              card: '#0f091f',
+              pink: '#ff2a85',
+              cyan: '#00f0ff',
+              orange: '#ff9e00',
+              purple: '#9d4edd',
+              gold: '#ffd166',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html, body {
+      overflow-x: hidden;
+      background-color: #06030d;
+      color: #f8fafc;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    body {
+      background-image:
+        linear-gradient(rgba(0, 240, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 42, 133, 0.03) 1px, transparent 1px),
+        radial-gradient(circle at 12% 4%, rgba(255, 42, 133, 0.24) 0%, transparent 40%),
+        radial-gradient(circle at 88% 6%, rgba(0, 240, 255, 0.18) 0%, transparent 38%),
+        radial-gradient(circle at 50% 96%, rgba(157, 78, 221, 0.18) 0%, transparent 45%),
+        linear-gradient(180deg, #06030d 0%, #0d071b 55%, #06030d 100%);
+      background-size: 40px 40px, 40px 40px, 100% 100%, 100% 100%, 100% 100%, 100% 100%;
+      background-attachment: fixed;
+      min-height: 100vh;
+    }
+    .vice-card {
+      background: rgba(15, 9, 31, 0.9);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 42, 133, 0.28);
+      box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    }
+    .vice-card-cyan {
+      border-color: rgba(0, 240, 255, 0.38);
+      box-shadow: 0 0 26px -10px rgba(0, 240, 255, 0.3), inset 0 1px 0 rgba(0, 240, 255, 0.1);
+    }
+    .vice-card-gold {
+      border-color: rgba(255, 158, 0, 0.45);
+      box-shadow: 0 0 26px -10px rgba(255, 158, 0, 0.3), inset 0 1px 0 rgba(255, 209, 102, 0.12);
+    }
+    .vice-card-purple {
+      border-color: rgba(157, 78, 221, 0.42);
+      box-shadow: 0 0 24px -10px rgba(157, 78, 221, 0.32);
+    }
+    .text-gradient-vice {
+      background: linear-gradient(90deg, #ff2a85 0%, #ff9e00 50%, #00f0ff 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .text-gradient-gold {
+      background: linear-gradient(90deg, #ffd166 0%, #ff9e00 55%, #ff2a85 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .bg-gradient-vice { background: linear-gradient(135deg, #ff2a85 0%, #ff9e00 100%); }
+    .bg-gradient-cyan { background: linear-gradient(135deg, #00f0ff 0%, #9d4edd 100%); }
+    .bg-gradient-gold { background: linear-gradient(135deg, #ffd166 0%, #ff9e00 100%); }
+    .neon-glow-pink { filter: drop-shadow(0 0 6px rgba(255, 42, 133, 0.7)); }
+    .neon-glow-cyan { filter: drop-shadow(0 0 6px rgba(0, 240, 255, 0.7)); }
+    .neon-glow-orange { filter: drop-shadow(0 0 6px rgba(255, 158, 0, 0.7)); }
+    input, select, textarea { color-scheme: dark; }
+
+    @keyframes hudPop {
+      0% { transform: translateY(14px) scale(0.94); opacity: 0; }
+      14% { transform: translateY(0) scale(1); opacity: 1; }
+      84% { transform: translateY(-2px) scale(1); opacity: 1; }
+      100% { transform: translateY(-16px) scale(0.97); opacity: 0; }
+    }
+    .hud-pop { animation: hudPop 2.6s ease forwards; }
+
+    @keyframes modalIn {
+      0% { transform: scale(0.92) translateY(12px); opacity: 0; }
+      100% { transform: scale(1) translateY(0); opacity: 1; }
+    }
+    .modal-animate { animation: modalIn 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+    @keyframes timerPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(255, 42, 133, 0.65); border-color: #ff2a85; }
+      50% { box-shadow: 0 0 30px 6px rgba(0, 240, 255, 0.55); border-color: #00f0ff; }
+    }
+    .timer-alert { animation: timerPulse 0.9s infinite; }
+
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #06030d; }
+    ::-webkit-scrollbar-thumb { background: linear-gradient(180deg, #ff2a85, #00f0ff); border-radius: 999px; }
+  </style>
+</head>
+<body class="pb-24 md:pb-12">
+
+  <!-- Contenedor HUD flotante -->
+  <div id="hud-container" class="fixed top-20 right-3 z-[100] flex flex-col gap-2 pointer-events-none max-w-[290px] w-full items-end"></div>
+
+  <!-- ================= MODAL: BIENVENIDA / GOOGLE ================= -->
+  <div id="auth-modal" class="fixed inset-0 z-[90] hidden items-center justify-center bg-black/90 backdrop-blur-md p-4">
+    <div class="vice-card vice-card-cyan rounded-3xl max-w-md w-full p-6 sm:p-7 text-center modal-animate">
+      <div class="w-16 h-16 rounded-2xl bg-gradient-vice flex items-center justify-center mx-auto mb-4 shadow-lg shadow-pink-500/40 border border-pink-300/40">
+        <svg class="w-9 h-9 text-white neon-glow-cyan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+      </div>
+      <span class="inline-block text-[10px] font-extrabold uppercase tracking-widest px-3 py-1 rounded-full bg-cyan-500/15 text-cyan-300 border border-cyan-400/40 mb-2">
+        GTA VI Fitness RPG
+      </span>
+      <h2 class="font-display italic font-black text-5xl uppercase tracking-wider leading-none text-white">
+        VICE<span class="text-gradient-vice">FIT</span>
+      </h2>
+      <p class="text-sm text-slate-300 mt-2 mb-6">
+        Sube tu nivel real de Fuerza, Cardio y Concentración. Inicia con Google para guardar tu progreso en la nube y mantener tu sesión abierta.
+      </p>
+      <div class="space-y-3">
+        <button type="button" onclick="handleGoogleSignIn()" class="w-full bg-white text-slate-900 font-extrabold text-sm py-3.5 px-4 rounded-2xl flex items-center justify-center gap-3 hover:bg-slate-100 transition-all shadow-lg">
+          <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24">
+            <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+            <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+            <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+            <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+          </svg>
+          <span>Continuar con Google</span>
+        </button>
+        <button type="button" onclick="enterAsGuest()" class="w-full bg-white/10 hover:bg-white/15 border border-pink-500/40 text-white font-bold text-sm py-3.5 px-4 rounded-2xl transition-all">
+          Usar como Invitado (Local)
+        </button>
+      </div>
+      <p id="auth-status-msg" class="text-[11px] text-cyan-300 mt-4 hidden"></p>
+    </div>
+  </div>
+
+  <!-- ================= MODAL: GOOGLE SIMULADO (fallback sin Firebase) ================= -->
+  <div id="google-sim-modal" class="fixed inset-0 z-[95] hidden items-center justify-center bg-black/90 backdrop-blur-md p-4">
+    <div class="vice-card rounded-3xl max-w-sm w-full p-6 relative modal-animate">
+      <button type="button" onclick="closeModal('google-sim-modal')" class="absolute top-4 right-4 p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+      <div class="flex items-center gap-3 mb-4">
+        <div class="w-10 h-10 rounded-xl bg-cyan-500/15 border border-cyan-400/40 flex items-center justify-center text-cyan-300">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        </div>
+        <div>
+          <h3 class="font-display italic font-black text-2xl uppercase text-white leading-none">Acceso Google</h3>
+          <p class="text-[11px] text-slate-400">Vinculación local segura</p>
+        </div>
+      </div>
+      <form onsubmit="submitSimulatedGoogle(event)" class="space-y-3">
+        <div>
+          <label class="block text-[11px] font-bold uppercase text-slate-300 mb-1">Nombre de tu cuenta</label>
+          <input id="gsim-name" type="text" required maxlength="24" placeholder="Ej: Carlos" class="w-full bg-[#06030d] border border-cyan-400/40 rounded-xl px-3 py-2.5 text-sm font-bold text-white focus:outline-none focus:border-pink-400" />
+        </div>
+        <div>
+          <label class="block text-[11px] font-bold uppercase text-slate-300 mb-1">Correo Google</label>
+          <input id="gsim-email" type="email" required placeholder="tu@gmail.com" class="w-full bg-[#06030d] border border-white/15 rounded-xl px-3 py-2.5 text-sm font-semibold text-white focus:outline-none focus:border-cyan-400" />
+        </div>
+        <button type="submit" class="w-full bg-white text-slate-900 font-extrabold text-sm py-3 rounded-xl hover:bg-slate-100 transition-all">
+          Vincular y continuar
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= MODAL: REGISTRO / EDITAR PERFIL ================= -->
+  <div id="onboarding-modal" class="fixed inset-0 z-[85] hidden items-center justify-center bg-black/85 backdrop-blur-md p-4">
+    <div class="vice-card vice-card-cyan rounded-3xl max-w-md w-full p-5 sm:p-6 relative modal-animate max-h-[90vh] overflow-y-auto">
+      <button type="button" onclick="closeModal('onboarding-modal')" class="absolute top-4 right-4 p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+      <span class="inline-block text-[10px] font-extrabold uppercase tracking-widest px-2.5 py-1 rounded-full bg-pink-500/20 text-pink-300 border border-pink-500/40 mb-2">
+        Registro ViceFit
+      </span>
+      <h2 class="font-display italic font-black text-3xl uppercase text-white leading-none">
+        Configura tu <span class="text-gradient-vice">Perfil</span>
+      </h2>
+      <p class="text-xs text-slate-300 mt-1 mb-4">Personaliza tus métricas, horario y meta diaria.</p>
+
+      <form onsubmit="saveOnboarding(event)" class="space-y-3">
+        <div>
+          <label class="block text-[11px] font-bold uppercase text-slate-300 mb-1">Nombre</label>
+          <input id="ob-name" type="text" required maxlength="24" placeholder="Tu nombre o apodo" class="w-full bg-[#06030d] border border-cyan-400/40 rounded-xl px-3.5 py-2.5 text-sm font-bold text-white focus:outline-none focus:border-pink-400" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[11px] font-bold uppercase text-slate-300 mb-1">Peso (kg)</label>
+            <input id="ob-weight" type="number" step="0.1" min="30" max="250" required class="w-full bg-[#06030d] border border-pink-500/35 rounded-xl px-3 py-2 text-sm font-bold text-white" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold uppercase text-slate-300 mb-1">Altura (cm)</label>
+            <input id="ob-height" type="number" min="120" max="230" required class="w-full bg-[#06030d] border border-pink-500/35 rounded-xl px-3 py-2 text-sm font-bold text-white" />
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[11px] font-bold uppercase text-slate-300 mb-1">Edad</label>
+            <input id="ob-age" type="number" min="12" max="100" required class="w-full bg-[#06030d] border border-pink-500/35 rounded-xl px-3 py-2 text-sm font-bold text-white" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold uppercase text-slate-300 mb-1">Sexo</label>
+            <select id="ob-sex" class="w-full bg-[#06030d] border border-pink-500/35 rounded-xl px-3 py-2 text-sm font-bold text-white">
+              <option value="male">Hombre</option>
+              <option value="female">Mujer</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="block text-[11px] font-bold uppercase text-slate-300 mb-1">Objetivo</label>
+          <select id="ob-goal" class="w-full bg-[#06030d] border border-cyan-400/40 rounded-xl px-3 py-2 text-sm font-bold text-white">
+            <option value="cut">Definición (-400 kcal)</option>
+            <option value="maintain">Mantenimiento</option>
+            <option value="bulk">Volumen (+350 kcal)</option>
+          </select>
+        </div>
+
+        <div class="bg-[#06030d]/85 border border-white/10 rounded-2xl p-3 space-y-2.5">
+          <p class="text-[11px] font-bold uppercase text-cyan-300">Días de entrenamiento</p>
+          <div id="ob-schedule-days" class="grid grid-cols-7 gap-1"></div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-[10px] font-bold uppercase text-slate-400 mb-0.5">Hora inicio</label>
+              <input id="ob-start-time" type="time" value="18:00" class="w-full bg-[#0f091f] border border-pink-500/35 rounded-xl px-2.5 py-1.5 text-xs font-bold text-white" />
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold uppercase text-slate-400 mb-0.5">Hora fin</label>
+              <input id="ob-end-time" type="time" value="19:30" class="w-full bg-[#0f091f] border border-pink-500/35 rounded-xl px-2.5 py-1.5 text-xs font-bold text-white" />
+            </div>
+          </div>
+          <div class="flex items-center justify-between pt-2 border-t border-white/10">
+            <div>
+              <p class="text-[10px] font-bold uppercase text-slate-200">Mínimo diario de ejercicios</p>
+              <p class="text-[10px] text-slate-400">Siempre mínimo 3 distintos</p>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button type="button" onclick="adjustMinExercises(-1)" class="w-8 h-8 rounded-lg bg-[#0f091f] border border-pink-500/40 text-pink-300 font-black">-</button>
+              <input id="ob-min-exercises" type="number" min="3" value="3" onchange="setMinExercises(this.value)" class="w-12 h-8 bg-[#0f091f] border border-cyan-400/40 rounded-lg text-center text-sm font-black text-white" />
+              <button type="button" onclick="adjustMinExercises(1)" class="w-8 h-8 rounded-lg bg-[#0f091f] border border-cyan-400/40 text-cyan-300 font-black">+</button>
+            </div>
+          </div>
+        </div>
+
+        <button type="submit" class="w-full bg-gradient-vice text-white font-black uppercase tracking-wider text-sm py-3 rounded-2xl shadow-lg shadow-pink-500/25 hover:brightness-110 transition-all">
+          Guardar Registro
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= MODAL: REGISTRAR SERIES ================= -->
+  <div id="log-exercise-modal" class="fixed inset-0 z-[80] hidden items-center justify-center bg-black/85 backdrop-blur-md p-4">
+    <div class="vice-card vice-card-cyan rounded-3xl max-w-lg w-full p-5 sm:p-6 relative modal-animate max-h-[88vh] flex flex-col">
+      <div class="flex items-start justify-between gap-3 mb-4 shrink-0">
+        <div class="min-w-0">
+          <span id="log-group-badge" class="inline-block text-[10px] font-extrabold uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-pink-500/20 text-pink-300 border border-pink-500/40 mb-1">Pecho</span>
+          <h3 id="log-exercise-title" class="font-display italic font-black text-3xl uppercase text-white leading-tight break-words">Press plano</h3>
+          <p id="log-pr-info" class="text-xs text-amber-300 font-semibold mt-1">Sin PR previo</p>
+        </div>
+        <button type="button" onclick="closeModal('log-exercise-modal')" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white shrink-0">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div id="log-sets-container" class="space-y-2.5 overflow-y-auto pr-1 flex-1 mb-4 min-h-[120px]"></div>
+
+      <button type="button" onclick="addSetRow()" class="w-full py-2.5 rounded-xl border border-dashed border-cyan-400/50 bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-300 text-xs font-extrabold uppercase tracking-wider mb-4 shrink-0">
+        + Agregar serie
+      </button>
+
+      <div class="bg-[#06030d]/90 border border-white/10 rounded-2xl p-3.5 flex items-center justify-between mb-4 shrink-0">
+        <div>
+          <p class="text-[10px] uppercase font-bold text-slate-400">Volumen estimado</p>
+          <p id="log-volume-preview" class="font-display italic font-black text-2xl text-white">0 kg</p>
+        </div>
+        <div class="text-right">
+          <p class="text-[10px] uppercase font-bold text-slate-400">XP a ganar</p>
+          <p id="log-xp-preview" class="font-display italic font-black text-2xl text-cyan-300">+25 XP</p>
+        </div>
+      </div>
+
+      <div class="flex gap-2.5 shrink-0">
+        <button type="button" onclick="closeModal('log-exercise-modal')" class="flex-1 bg-white/10 hover:bg-white/20 text-white font-bold text-sm py-3 rounded-xl">Cancelar</button>
+        <button type="button" onclick="saveLoggedExercise()" class="flex-1 bg-gradient-vice text-white font-extrabold uppercase tracking-wider text-sm py-3 rounded-xl shadow-lg shadow-pink-500/25">Guardar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL: CREAR EJERCICIO PERSONALIZADO ================= -->
+  <div id="custom-exercise-modal" class="fixed inset-0 z-[82] hidden items-center justify-center bg-black/85 backdrop-blur-md p-4">
+    <div class="vice-card vice-card-gold rounded-3xl max-w-md w-full p-6 relative modal-animate">
+      <button type="button" onclick="closeModal('custom-exercise-modal')" class="absolute top-4 right-4 p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+      <span class="inline-block text-[10px] font-extrabold uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 border border-amber-400/40 mb-1.5">Catálogo Personal</span>
+      <h3 class="font-display italic font-black text-3xl uppercase text-white leading-none">Nuevo <span class="text-gradient-gold">Ejercicio</span></h3>
+      <form onsubmit="saveCustomExercise(event)" class="space-y-3 mt-4">
+        <div>
+          <label class="block text-[11px] font-bold uppercase text-slate-300 mb-1">Grupo muscular</label>
+          <select id="ce-group" onchange="syncCustomExerciseStat()" class="w-full bg-[#06030d] border border-pink-500/35 rounded-xl px-3 py-2.5 text-sm font-bold text-white">
+            <option value="pecho">Pecho</option>
+            <option value="espalda">Espalda</option>
+            <option value="pierna">Pierna</option>
+            <option value="hombro">Hombro</option>
+            <option value="brazo">Brazo</option>
+            <option value="cardio">Cardio/Core</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-[11px] font-bold uppercase text-slate-300 mb-1">Nombre del ejercicio</label>
+          <input id="ce-name" type="text" required maxlength="60" placeholder="Ej: Press inclinado con pausa" class="w-full bg-[#06030d] border border-cyan-400/40 rounded-xl px-3.5 py-2.5 text-sm font-bold text-white" />
+        </div>
+        <div>
+          <label class="block text-[11px] font-bold uppercase text-slate-300 mb-1">Tipo de atributo</label>
+          <select id="ce-stat" class="w-full bg-[#06030d] border border-amber-400/40 rounded-xl px-3 py-2.5 text-sm font-bold text-white">
+            <option value="strength">Fuerza (peso × reps)</option>
+            <option value="cardio">Cardio (minutos / rondas)</option>
+          </select>
+        </div>
+        <div class="flex gap-2.5 pt-2">
+          <button type="button" onclick="closeModal('custom-exercise-modal')" class="flex-1 bg-white/10 hover:bg-white/20 text-white font-bold text-sm py-3 rounded-xl">Cancelar</button>
+          <button type="submit" class="flex-1 bg-gradient-gold text-slate-950 font-black uppercase tracking-wider text-sm py-3 rounded-xl">Crear y registrar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= MODAL: MISSION PASSED ================= -->
+  <div id="mission-passed-modal" class="fixed inset-0 z-[88] hidden items-center justify-center bg-black/85 backdrop-blur-md p-4">
+    <div class="vice-card vice-card-gold rounded-3xl max-w-md w-full p-7 text-center relative overflow-hidden modal-animate">
+      <canvas id="confetti-canvas" class="absolute inset-0 w-full h-full pointer-events-none"></canvas>
+      <button type="button" onclick="closeModal('mission-passed-modal')" class="absolute top-4 right-4 p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white z-10">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+      <div class="relative z-10">
+        <span class="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-widest px-3 py-1 rounded-full bg-amber-400/20 text-amber-300 border border-amber-400/40 mb-3">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+          Racha +1 Día
+        </span>
+        <h2 class="font-display italic font-black text-5xl sm:text-6xl uppercase tracking-wider leading-none text-gradient-gold">MISSION PASSED</h2>
+        <p class="font-display italic font-bold text-xl uppercase tracking-widest text-white mt-2">Entrenamiento Completado</p>
+        <p class="text-sm text-slate-300 mt-2">
+          Completaste <span id="mp-min-count" class="text-cyan-300 font-bold">3 ejercicios</span> hoy. Volumen: <span id="mp-volume" class="text-amber-300 font-bold">0 kg</span>.
+        </p>
+        <div class="grid grid-cols-3 gap-2.5 my-6">
+          <div class="bg-[#06030d]/90 border border-pink-500/40 rounded-2xl p-3">
+            <p class="text-[10px] uppercase font-bold text-pink-300">Fuerza</p>
+            <p class="font-display italic font-black text-2xl text-white">+40 XP</p>
+          </div>
+          <div class="bg-[#06030d]/90 border border-cyan-400/40 rounded-2xl p-3">
+            <p class="text-[10px] uppercase font-bold text-cyan-300">Cardio</p>
+            <p class="font-display italic font-black text-2xl text-white">+25 XP</p>
+          </div>
+          <div class="bg-[#06030d]/90 border border-amber-400/40 rounded-2xl p-3">
+            <p class="text-[10px] uppercase font-bold text-amber-300">Concentr.</p>
+            <p class="font-display italic font-black text-2xl text-white">+35 XP</p>
+          </div>
+        </div>
+        <button type="button" onclick="closeModal('mission-passed-modal')" class="w-full bg-gradient-gold text-slate-950 font-black uppercase tracking-wider py-3.5 rounded-2xl text-sm">Continuar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL: BRECHA ROTA / PENALIZACIÓN ================= -->
+  <div id="penalty-modal" class="fixed inset-0 z-[88] hidden items-center justify-center bg-black/85 backdrop-blur-md p-4">
+    <div class="vice-card rounded-3xl max-w-md w-full p-6 text-center relative modal-animate border border-pink-500/70">
+      <button type="button" onclick="closeModal('penalty-modal')" class="absolute top-4 right-4 p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+      <div class="w-14 h-14 rounded-2xl bg-pink-500/20 text-pink-400 flex items-center justify-center mx-auto mb-3 border border-pink-500/50 neon-glow-pink">
+        <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      </div>
+      <h2 class="font-display italic font-black text-4xl uppercase tracking-wider text-pink-400 leading-none">BRECHA ROTA</h2>
+      <p id="penalty-modal-desc" class="text-sm text-slate-300 mt-2"></p>
+      <p class="text-[11px] text-amber-300 bg-amber-400/10 border border-amber-400/30 rounded-xl px-3 py-2 mt-3">
+        Escalada: 2 días (-50 XP) / 3 días (-75 XP) / 4+ días (-100 XP) por cada atributo hasta completar tu meta diaria.
+      </p>
+      <div class="grid grid-cols-3 gap-2 my-5">
+        <div class="bg-[#06030d]/90 border border-pink-500/40 rounded-2xl p-2.5">
+          <p class="text-[10px] uppercase font-bold text-slate-400">Fuerza</p>
+          <p id="penalty-xp-strength" class="font-display italic font-black text-2xl text-pink-400">-50 XP</p>
+        </div>
+        <div class="bg-[#06030d]/90 border border-pink-500/40 rounded-2xl p-2.5">
+          <p class="text-[10px] uppercase font-bold text-slate-400">Cardio</p>
+          <p id="penalty-xp-cardio" class="font-display italic font-black text-2xl text-pink-400">-50 XP</p>
+        </div>
+        <div class="bg-[#06030d]/90 border border-pink-500/40 rounded-2xl p-2.5">
+          <p class="text-[10px] uppercase font-bold text-slate-400">Concentr.</p>
+          <p id="penalty-xp-focus" class="font-display italic font-black text-2xl text-pink-400">-50 XP</p>
+        </div>
+      </div>
+      <button type="button" onclick="closeModal('penalty-modal')" class="w-full bg-gradient-vice text-white font-black uppercase tracking-wider py-3 rounded-2xl text-sm">A recuperar nivel</button>
+    </div>
+  </div>
+
+  <!-- ================= MODAL: CONFIRMAR REINICIO ================= -->
+  <div id="reset-modal" class="fixed inset-0 z-[88] hidden items-center justify-center bg-black/85 backdrop-blur-md p-4">
+    <div class="vice-card rounded-3xl max-w-sm w-full p-6 text-center relative modal-animate">
+      <button type="button" onclick="closeModal('reset-modal')" class="absolute top-4 right-4 p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+      <div class="w-12 h-12 rounded-2xl bg-pink-500/20 text-pink-400 border border-pink-500/40 flex items-center justify-center mx-auto mb-3">
+        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+      </div>
+      <h3 class="font-display italic font-black text-2xl uppercase text-white">¿Reiniciar progreso?</h3>
+      <p class="text-xs text-slate-300 mt-2 mb-5">Se borrarán niveles, XP, misiones, PRs, comidas, foto y racha guardados.</p>
+      <div class="flex gap-2.5">
+        <button type="button" onclick="closeModal('reset-modal')" class="flex-1 bg-white/10 hover:bg-white/20 text-white font-bold text-sm py-2.5 rounded-xl">Cancelar</button>
+        <button type="button" onclick="confirmResetProgress()" class="flex-1 bg-gradient-vice text-white font-bold text-sm py-2.5 rounded-xl">Sí, reiniciar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= HEADER SUPERIOR ================= -->
+  <header class="sticky top-0 z-40 bg-[#06030d]/92 backdrop-blur-md border-b border-pink-500/30">
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2">
+      <button type="button" onclick="switchTab('profile')" class="flex items-center gap-2.5 min-w-0 text-left">
+        <div id="header-avatar" class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-vice flex items-center justify-center shrink-0 overflow-hidden border border-cyan-400/40"></div>
+        <div class="min-w-0">
+          <h1 class="font-display italic font-black text-xl sm:text-2xl tracking-wider leading-none uppercase truncate">
+            VICE<span class="text-gradient-vice">FIT</span>
+          </h1>
+          <p class="text-[10px] sm:text-[11px] text-slate-300 uppercase tracking-wide mt-0.5 truncate">
+            <span id="header-player-name" class="text-white font-bold">Jugador</span> • NVL <span id="header-player-lvl" class="text-amber-300 font-extrabold">1</span>
+          </p>
+        </div>
+      </button>
+
+      <!-- Nav Desktop -->
+      <nav class="hidden md:flex items-center gap-1 bg-[#0f091f] p-1 rounded-2xl border border-white/10">
+        <button type="button" data-tab="stats" onclick="switchTab('stats')" class="nav-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-gradient-vice text-white">Inicio</button>
+        <button type="button" data-tab="train" onclick="switchTab('train')" class="nav-btn px-3.5 py-2 rounded-xl text-xs font-bold text-slate-300 hover:text-white">Entrenar</button>
+        <button type="button" data-tab="missions" onclick="switchTab('missions')" class="nav-btn px-3.5 py-2 rounded-xl text-xs font-bold text-slate-300 hover:text-white">Misiones</button>
+        <button type="button" data-tab="meals" onclick="switchTab('meals')" class="nav-btn px-3.5 py-2 rounded-xl text-xs font-bold text-slate-300 hover:text-white">Comidas</button>
+        <button type="button" data-tab="profile" onclick="switchTab('profile')" class="nav-btn px-3.5 py-2 rounded-xl text-xs font-bold text-slate-300 hover:text-white">Perfil</button>
+      </nav>
+
+      <!-- Audio -->
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button type="button" onclick="testSound()" class="px-2.5 py-1.5 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-400/40 text-cyan-300 text-[11px] font-extrabold uppercase">Probar sonido</button>
+        <button type="button" id="sound-toggle-btn" onclick="toggleSound()" class="p-2 rounded-xl bg-[#0f091f] border border-pink-500/35 text-cyan-300" aria-label="Alternar sonido"></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= CONTENIDO PRINCIPAL ================= -->
+  <main class="max-w-6xl mx-auto px-3.5 sm:px-6 pt-5 space-y-6">
+
+    <!-- TAB 1: INICIO -->
+    <section id="tab-stats" class="tab-content space-y-5">
+      <div id="schedule-status-banner"></div>
+
+      <div class="vice-card rounded-3xl p-5 sm:p-7 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <div>
+          <span class="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-widest px-3 py-1 rounded-full bg-amber-400/15 text-amber-300 border border-amber-400/30 mb-3">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2 4l3 12h14l3-12-6 7-4-7-4 7-6-7zm3 16h14"/></svg>
+            <span id="hero-player-name">Jugador</span> • <span id="current-date" class="text-cyan-300"></span>
+          </span>
+          <h2 class="font-display italic font-black text-4xl sm:text-5xl uppercase leading-none text-white">
+            Nivel General <span id="player-level" class="text-gradient-gold">1</span>
+          </h2>
+          <p class="text-sm text-slate-300 mt-2 max-w-xl">
+            Completa <span id="hero-min-exercises" class="text-cyan-300 font-bold">3 ejercicios diferentes</span> hoy para desbloquear <span class="text-amber-300 font-bold">MISSION PASSED</span>.
+          </p>
+          <div class="flex flex-wrap gap-2.5 mt-5">
+            <button type="button" onclick="switchTab('train')" class="inline-flex items-center gap-2 bg-gradient-vice text-white font-bold text-sm px-5 py-2.5 rounded-xl shadow-lg shadow-pink-500/25">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6.5 6.5h11M6.5 17.5h11M3 10v4M21 10v4M6 8v8M18 8v8"/></svg>
+              Ir a entrenar
+            </button>
+            <button type="button" onclick="switchTab('missions')" class="inline-flex items-center gap-2 bg-white/10 hover:bg-white/15 border border-cyan-400/40 text-cyan-300 font-bold text-sm px-5 py-2.5 rounded-xl">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>
+              Descanso rápido
+            </button>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3 shrink-0 w-full lg:w-auto">
+          <div class="bg-[#06030d]/85 border border-pink-500/35 rounded-2xl p-4 text-center min-w-[125px]">
+            <p class="text-[10px] uppercase font-bold text-slate-400">Racha</p>
+            <p class="font-display italic font-black text-4xl text-pink-400 mt-1"><span id="stat-streak">0</span>d</p>
+            <p class="text-[11px] text-slate-300">días seguidos</p>
+          </div>
+          <div class="bg-[#06030d]/85 border border-cyan-400/35 rounded-2xl p-4 text-center min-w-[125px]">
+            <p class="text-[10px] uppercase font-bold text-slate-400">Hoy</p>
+            <p class="font-display italic font-black text-4xl text-cyan-300 mt-1"><span id="daily-progress-count">0</span>/<span id="daily-progress-target">3</span></p>
+            <p id="daily-progress-label" class="text-[11px] text-slate-300">En progreso</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Barras RPG -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="vice-card rounded-2xl p-5 border-t-2 border-t-pink-500">
+          <div class="flex items-center justify-between mb-2">
+            <span class="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-pink-300">
+              <svg class="w-4 h-4 neon-glow-pink" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
+              Fuerza
+            </span>
+            <span class="font-display italic font-black text-2xl text-white">NVL <span id="lvl-strength">1</span></span>
+          </div>
+          <div class="w-full h-3 bg-[#06030d] rounded-full overflow-hidden border border-white/10">
+            <div id="bar-strength" class="h-full bg-gradient-vice rounded-full transition-all duration-500" style="width:0%"></div>
+          </div>
+          <div class="flex justify-between text-[11px] text-slate-300 mt-2">
+            <span>Peso × Reps</span>
+            <span id="xp-text-strength" class="font-bold text-pink-300">0 / 100 XP</span>
+          </div>
+        </div>
+
+        <div class="vice-card vice-card-cyan rounded-2xl p-5 border-t-2 border-t-cyan-400">
+          <div class="flex items-center justify-between mb-2">
+            <span class="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-cyan-300">
+              <svg class="w-4 h-4 neon-glow-cyan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+              Cardio
+            </span>
+            <span class="font-display italic font-black text-2xl text-white">NVL <span id="lvl-cardio">1</span></span>
+          </div>
+          <div class="w-full h-3 bg-[#06030d] rounded-full overflow-hidden border border-white/10">
+            <div id="bar-cardio" class="h-full bg-gradient-cyan rounded-full transition-all duration-500" style="width:0%"></div>
+          </div>
+          <div class="flex justify-between text-[11px] text-slate-300 mt-2">
+            <span>Resistencia y Core</span>
+            <span id="xp-text-cardio" class="font-bold text-cyan-300">0 / 100 XP</span>
+          </div>
+        </div>
+
+        <div class="vice-card vice-card-gold rounded-2xl p-5 border-t-2 border-t-amber-400">
+          <div class="flex items-center justify-between mb-2">
+            <span class="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-amber-300">
+              <svg class="w-4 h-4 neon-glow-orange" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><line x1="12" y1="2" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
+              Concentración
+            </span>
+            <span class="font-display italic font-black text-2xl text-white">NVL <span id="lvl-focus">1</span></span>
+          </div>
+          <div class="w-full h-3 bg-[#06030d] rounded-full overflow-hidden border border-white/10">
+            <div id="bar-focus" class="h-full bg-gradient-gold rounded-full transition-all duration-500" style="width:0%"></div>
+          </div>
+          <div class="flex justify-between text-[11px] text-slate-300 mt-2">
+            <span>Descansos y Comidas</span>
+            <span id="xp-text-focus" class="font-bold text-amber-300">0 / 100 XP</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Completados Hoy & PRs recientes -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div class="vice-card rounded-3xl p-5">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="font-display italic font-black text-2xl uppercase text-white">Completados Hoy</h3>
+            <span id="today-total-badge" class="text-xs font-bold px-3 py-1 rounded-full bg-cyan-500/15 text-cyan-300 border border-cyan-400/30">0 ejercicios</span>
+          </div>
+          <div id="today-completed-list" class="space-y-2.5"></div>
+        </div>
+        <div class="vice-card rounded-3xl p-5">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="font-display italic font-black text-2xl uppercase text-white">PRs Recientes</h3>
+            <button type="button" onclick="switchTab('profile')" class="text-xs font-bold text-amber-300 hover:underline">Ver todos</button>
+          </div>
+          <div id="home-prs-list" class="space-y-2"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: ENTRENAR -->
+    <section id="tab-train" class="tab-content hidden space-y-5">
+      <div class="vice-card rounded-3xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 class="font-display italic font-black text-3xl uppercase text-white leading-none">
+            Entrenamiento <span class="text-gradient-vice">Diario</span>
+          </h2>
+          <p class="text-sm text-slate-300 mt-1">
+            <span id="train-catalog-count" class="text-pink-300 font-bold">240 ejercicios</span> base + propios. Meta de hoy: <span id="train-min-label" class="text-cyan-300 font-bold">3 distintos</span>.
+          </p>
+        </div>
+        <div class="flex items-center gap-2.5 shrink-0">
+          <button type="button" onclick="openCustomExerciseModal()" class="bg-gradient-gold text-slate-950 font-black uppercase text-xs px-4 py-3 rounded-2xl">+ Agregar ejercicio</button>
+          <div class="bg-[#06030d]/90 border border-cyan-400/40 rounded-2xl px-4 py-2 text-center">
+            <p class="text-[10px] uppercase font-bold text-slate-400">Meta</p>
+            <p id="train-daily-counter" class="font-display italic font-black text-3xl text-cyan-300 leading-none">0/3</p>
+          </div>
+        </div>
+      </div>
+
+      <div id="muscle-group-selector" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5"></div>
+
+      <div class="flex flex-col sm:flex-row gap-2.5">
+        <div class="relative flex-1">
+          <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input id="exercise-search" type="text" oninput="renderExercises()" placeholder="Buscar en Pecho..." class="w-full bg-[#0f091f] border border-pink-500/35 rounded-2xl pl-10 pr-4 py-3 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-cyan-400" />
+        </div>
+        <button type="button" onclick="pickRandomExercise()" class="inline-flex items-center justify-center gap-2 bg-gradient-cyan text-slate-950 font-black uppercase text-xs px-5 py-3 rounded-2xl shrink-0">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
+          Aleatorio
+        </button>
+      </div>
+
+      <div class="space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <h3 id="selected-group-title" class="font-display italic font-black text-2xl uppercase text-white">Pecho</h3>
+          <button type="button" onclick="openCustomExerciseModal(selectedGroupId)" class="text-xs font-extrabold text-amber-300 hover:underline">+ ¿No está? Agrégalo</button>
+        </div>
+        <div id="exercises-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: MISIONES + TEMPORIZADOR -->
+    <section id="tab-missions" class="tab-content hidden space-y-6">
+      <div id="timer-card" class="vice-card vice-card-cyan rounded-3xl p-5 sm:p-6">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+          <div>
+            <span class="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-widest px-3 py-1 rounded-full bg-amber-400/15 text-amber-300 border border-amber-400/30 mb-2">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>
+              Descanso • +10 XP Concentración
+            </span>
+            <h2 class="font-display italic font-black text-3xl uppercase text-white leading-none">
+              Temporizador <span class="text-cyan-300">de Descanso</span>
+            </h2>
+            <p id="timer-status" class="text-xs text-slate-300 mt-1.5 uppercase tracking-wider">Listo para empezar</p>
+            <div class="w-full max-w-xs h-2 bg-[#06030d] rounded-full overflow-hidden border border-white/10 mt-3">
+              <div id="timer-progress-bar" class="h-full bg-gradient-cyan transition-all duration-300" style="width:100%"></div>
+            </div>
+          </div>
+          <div class="flex flex-col sm:flex-row items-center gap-4">
+            <div id="timer-display" class="font-display italic font-black text-6xl text-white bg-[#06030d]/90 border border-white/10 px-6 py-2 rounded-2xl min-w-[160px] text-center">01:00</div>
+            <div class="flex flex-col gap-2 w-full sm:w-auto">
+              <div class="grid grid-cols-4 gap-1.5">
+                <button type="button" onclick="setTimerPreset(30)" class="bg-white/10 hover:bg-white/20 text-cyan-300 font-bold text-xs px-2.5 py-2 rounded-xl">30s</button>
+                <button type="button" onclick="setTimerPreset(60)" class="bg-white/10 hover:bg-white/20 text-cyan-300 font-bold text-xs px-2.5 py-2 rounded-xl">60s</button>
+                <button type="button" onclick="setTimerPreset(90)" class="bg-white/10 hover:bg-white/20 text-cyan-300 font-bold text-xs px-2.5 py-2 rounded-xl">90s</button>
+                <button type="button" onclick="setTimerPreset(120)" class="bg-white/10 hover:bg-white/20 text-cyan-300 font-bold text-xs px-2.5 py-2 rounded-xl">120s</button>
+              </div>
+              <div class="flex gap-1.5">
+                <input id="timer-custom-sec" type="number" min="5" max="900" placeholder="Seg." class="w-20 bg-[#06030d] border border-white/15 rounded-xl px-2.5 py-2 text-xs font-bold text-white" />
+                <button type="button" onclick="applyCustomTimer()" class="bg-white/10 hover:bg-white/20 text-amber-300 font-bold text-xs px-3 py-2 rounded-xl">Fijar</button>
+                <button type="button" id="timer-start-btn" onclick="toggleTimer()" class="flex-1 bg-gradient-vice text-white font-bold text-xs px-4 py-2 rounded-xl">Iniciar</button>
+                <button type="button" onclick="resetTimer()" class="bg-white/10 hover:bg-white/20 text-white font-bold text-xs px-3 py-2 rounded-xl" aria-label="Reiniciar temporizador">
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <h3 class="font-display italic font-black text-2xl uppercase text-white mb-3">Misiones Diarias y Retos</h3>
+        <div id="missions-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: COMIDAS + ANALIZADOR IA -->
+    <section id="tab-meals" class="tab-content hidden space-y-5">
+      <div class="vice-card vice-card-gold rounded-3xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <span id="meals-goal-badge" class="inline-block text-[10px] font-extrabold uppercase tracking-widest px-3 py-1 rounded-full bg-amber-400/20 text-amber-300 border border-amber-400/40 mb-2">Plan: Mantenimiento</span>
+          <h2 class="font-display italic font-black text-3xl uppercase text-white leading-none">Comidas <span class="text-gradient-gold">Recomendadas</span></h2>
+          <p class="text-sm text-slate-300 mt-1">8 opciones por categoría. Cada comida suma <span class="text-amber-300 font-bold">+10 XP Concentración</span>.</p>
+        </div>
+        <div class="grid grid-cols-4 gap-2 shrink-0">
+          <div class="bg-[#06030d]/90 border border-white/10 rounded-2xl px-2.5 py-2 text-center min-w-[68px]">
+            <p class="text-[9px] uppercase font-bold text-slate-400">Kcal</p>
+            <p id="meals-kcal-today" class="font-display italic font-black text-xl text-amber-300">0</p>
+          </div>
+          <div class="bg-[#06030d]/90 border border-white/10 rounded-2xl px-2.5 py-2 text-center min-w-[68px]">
+            <p class="text-[9px] uppercase font-bold text-slate-400">Prot</p>
+            <p class="font-display italic font-black text-xl text-pink-300"><span id="meals-prot-today">0</span>g</p>
+          </div>
+          <div class="bg-[#06030d]/90 border border-white/10 rounded-2xl px-2.5 py-2 text-center min-w-[68px]">
+            <p class="text-[9px] uppercase font-bold text-slate-400">Carb</p>
+            <p class="font-display italic font-black text-xl text-cyan-300"><span id="meals-carb-today">0</span>g</p>
+          </div>
+          <div class="bg-[#06030d]/90 border border-white/10 rounded-2xl px-2.5 py-2 text-center min-w-[68px]">
+            <p class="text-[9px] uppercase font-bold text-slate-400">Grasa</p>
+            <p class="font-display italic font-black text-xl text-orange-300"><span id="meals-fat-today">0</span>g</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Analizar comida con IA -->
+      <div class="vice-card vice-card-cyan rounded-3xl p-5 space-y-4">
+        <div>
+          <span class="inline-flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-400/40 mb-1">
+            <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2l2.4 7.4H22l-6 4.6 2.3 7L12 16.4 5.7 21l2.3-7-6-4.6h7.6z"/></svg>
+            Analizador IA
+          </span>
+          <h3 class="font-display italic font-black text-2xl uppercase text-white leading-none">Analizar comida <span class="text-cyan-300">ya consumida</span></h3>
+          <p class="text-xs text-slate-300 mt-1">Escribe lo que comiste (ej: "2 huevos revueltos con arepa y queso" o "pollo asado con arroz y aguacate").</p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+          <div class="sm:col-span-3">
+            <select id="custom-meal-slot" class="w-full bg-[#06030d] border border-pink-500/35 rounded-xl px-3 py-2.5 text-xs font-bold text-white">
+              <option value="Desayuno">Desayuno</option>
+              <option value="Almuerzo">Almuerzo</option>
+              <option value="Cena">Cena</option>
+              <option value="Snack">Snack</option>
+            </select>
+          </div>
+          <div class="sm:col-span-9">
+            <input id="custom-meal-desc" type="text" maxlength="220" placeholder="Ej: 2 huevos revueltos con arepa y queso..." class="w-full bg-[#06030d] border border-cyan-400/40 rounded-xl px-3.5 py-2.5 text-sm font-semibold text-white placeholder-slate-500" />
+          </div>
+        </div>
+        <button type="button" onclick="analyzeMealWithAI()" class="inline-flex items-center gap-2 bg-gradient-cyan text-slate-950 font-black uppercase text-xs px-5 py-2.5 rounded-xl">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          Calcular calorías y macros
+        </button>
+
+        <div id="ai-meal-draft-box" class="hidden bg-[#06030d]/90 border border-cyan-400/35 rounded-2xl p-4 space-y-3">
+          <p id="draft-meal-note" class="text-xs text-cyan-300 font-semibold"></p>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+            <div>
+              <label class="block text-[10px] font-bold uppercase text-amber-300 mb-1">Kcal</label>
+              <input id="draft-meal-kcal" type="number" min="0" class="w-full bg-[#0f091f] border border-white/15 rounded-xl px-3 py-2 text-sm font-extrabold text-white" />
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold uppercase text-pink-300 mb-1">Proteína (g)</label>
+              <input id="draft-meal-p" type="number" min="0" class="w-full bg-[#0f091f] border border-white/15 rounded-xl px-3 py-2 text-sm font-extrabold text-white" />
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold uppercase text-cyan-300 mb-1">Carbos (g)</label>
+              <input id="draft-meal-c" type="number" min="0" class="w-full bg-[#0f091f] border border-white/15 rounded-xl px-3 py-2 text-sm font-extrabold text-white" />
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold uppercase text-orange-300 mb-1">Grasas (g)</label>
+              <input id="draft-meal-f" type="number" min="0" class="w-full bg-[#0f091f] border border-white/15 rounded-xl px-3 py-2 text-sm font-extrabold text-white" />
+            </div>
+          </div>
+          <button type="button" onclick="saveCustomMeal()" class="w-full bg-gradient-vice text-white font-black uppercase text-xs py-2.5 rounded-xl">Guardar en comidas de hoy (+10 XP Concentración)</button>
+        </div>
+
+        <div id="custom-meals-logged-list" class="space-y-2 pt-2 border-t border-white/10"></div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-2.5">
+        <div id="meal-category-filters" class="flex flex-wrap gap-2"></div>
+        <button type="button" onclick="shuffleMealSuggestions()" class="inline-flex items-center gap-1.5 bg-gradient-cyan text-slate-950 font-black uppercase text-xs px-4 py-2.5 rounded-xl">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/></svg>
+          Cambiar
+        </button>
+      </div>
+      <div id="meals-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- TAB 5: PERFIL -->
+    <section id="tab-profile" class="tab-content hidden space-y-6">
+      <div class="vice-card rounded-3xl p-5 sm:p-6 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="flex items-center gap-4">
+            <div id="profile-avatar" class="w-20 h-20 rounded-2xl bg-gradient-vice flex items-center justify-center shrink-0 overflow-hidden border-2 border-cyan-400/50"></div>
+            <div class="min-w-0">
+              <h2 id="profile-player-name" class="font-display italic font-black text-3xl uppercase text-white leading-none truncate">Jugador</h2>
+              <p id="profile-account-email" class="text-xs text-cyan-300 font-semibold mt-1 truncate"></p>
+              <div class="flex flex-wrap items-center gap-2 mt-2">
+                <button type="button" onclick="openOnboardingModal()" class="text-xs font-bold text-cyan-300 bg-cyan-500/10 border border-cyan-400/30 px-3 py-1 rounded-lg">Editar Registro</button>
+                <button type="button" id="profile-auth-action-btn" onclick="handleProfileAuthAction()" class="text-xs font-bold text-pink-300 bg-pink-500/10 border border-pink-500/30 px-3 py-1 rounded-lg">Cerrar sesión</button>
+              </div>
+              <p id="cloud-sync-badge" class="text-[10px] font-bold text-emerald-300 mt-1.5 uppercase tracking-wider"></p>
+            </div>
+          </div>
+          <div class="grid grid-cols-3 gap-2 shrink-0">
+            <div class="bg-[#06030d]/90 border border-amber-400/35 rounded-2xl px-3 py-2 text-center min-w-[76px]">
+              <p class="text-[10px] uppercase font-bold text-amber-300">Nivel</p>
+              <p id="profile-lvl" class="font-display italic font-black text-2xl text-white">1</p>
+            </div>
+            <div class="bg-[#06030d]/90 border border-pink-500/35 rounded-2xl px-3 py-2 text-center min-w-[76px]">
+              <p class="text-[10px] uppercase font-bold text-pink-300">Ejercicios</p>
+              <p id="profile-total-ex" class="font-display italic font-black text-2xl text-white">0</p>
+            </div>
+            <div class="bg-[#06030d]/90 border border-cyan-400/35 rounded-2xl px-3 py-2 text-center min-w-[76px]">
+              <p class="text-[10px] uppercase font-bold text-cyan-300">Racha</p>
+              <p id="profile-streak" class="font-display italic font-black text-2xl text-white">0d</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-4 border-t border-white/10 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-slate-300">Avatar o Foto de galería</span>
+            <label class="cursor-pointer inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-gradient-cyan text-slate-950 font-extrabold text-xs uppercase">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+              Subir foto
+              <input type="file" accept="image/*" class="hidden" onchange="handleAvatarUpload(event)" />
+            </label>
+          </div>
+          <div id="avatar-presets-grid" class="grid grid-cols-6 gap-2"></div>
+        </div>
+      </div>
+
+      <!-- Horario y Mínimo diario -->
+      <div class="vice-card vice-card-cyan rounded-3xl p-5 sm:p-6 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <h3 class="font-display italic font-black text-2xl uppercase text-white">Horario de <span class="text-cyan-300">Entrenamiento</span></h3>
+          <span id="profile-schedule-summary" class="text-xs font-bold text-cyan-300 bg-cyan-500/15 border border-cyan-400/30 px-3 py-1 rounded-full"></span>
+        </div>
+        <div id="profile-schedule-days" class="grid grid-cols-7 gap-1.5"></div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-end">
+          <div>
+            <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Inicio</label>
+            <input id="sched-start-time" type="time" class="w-full bg-[#06030d] border border-pink-500/35 rounded-xl px-3 py-2 text-sm font-bold text-white" />
+          </div>
+          <div>
+            <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Fin</label>
+            <input id="sched-end-time" type="time" class="w-full bg-[#06030d] border border-pink-500/35 rounded-xl px-3 py-2 text-sm font-bold text-white" />
+          </div>
+          <button type="button" onclick="saveScheduleTimes()" class="w-full bg-gradient-vice text-white font-black uppercase text-xs py-2.5 rounded-xl">Guardar Horario</button>
+        </div>
+        <div class="pt-3 border-t border-white/10 flex items-center justify-between gap-3">
+          <div>
+            <p class="text-xs font-extrabold uppercase text-amber-300">Mínimo diario de ejercicios</p>
+            <p class="text-xs text-slate-400">Siempre mínimo 3 distintos</p>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button type="button" onclick="adjustMinExercises(-1)" class="w-9 h-9 rounded-xl bg-[#06030d] border border-pink-500/40 text-pink-300 font-black text-lg">-</button>
+            <input id="profile-min-exercises" type="number" min="3" value="3" onchange="setMinExercises(this.value)" class="w-14 h-9 bg-[#06030d] border border-cyan-400/40 rounded-xl text-center text-sm font-black text-white" />
+            <button type="button" onclick="adjustMinExercises(1)" class="w-9 h-9 rounded-xl bg-[#06030d] border border-cyan-400/40 text-cyan-300 font-black text-lg">+</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Objetivos con recompensas -->
+      <div class="vice-card vice-card-gold rounded-3xl p-5 sm:p-6 space-y-4">
+        <h3 class="font-display italic font-black text-2xl uppercase text-white">Objetivos y <span class="text-gradient-gold">Premios</span></h3>
+        <form onsubmit="addCustomGoal(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+          <div class="sm:col-span-4">
+            <select id="goal-stat" class="w-full bg-[#06030d] border border-pink-500/35 rounded-xl px-3 py-2.5 text-xs font-bold text-white">
+              <option value="strength">Fuerza</option>
+              <option value="cardio">Cardio</option>
+              <option value="focus">Concentración</option>
+              <option value="player">Nivel General</option>
+            </select>
+          </div>
+          <div class="sm:col-span-3">
+            <input id="goal-target" type="number" min="2" max="100" value="10" required class="w-full bg-[#06030d] border border-cyan-400/40 rounded-xl px-3 py-2.5 text-xs font-bold text-white" />
+          </div>
+          <div class="sm:col-span-5">
+            <input id="goal-reward" type="text" maxlength="80" required placeholder="Premio o gusto personal..." class="w-full bg-[#06030d] border border-amber-400/40 rounded-xl px-3 py-2.5 text-xs font-bold text-white" />
+          </div>
+          <button type="submit" class="sm:col-span-12 bg-gradient-gold text-slate-950 font-black uppercase text-xs py-2.5 rounded-xl">+ Agregar Objetivo</button>
+        </form>
+        <div id="custom-goals-list" class="space-y-2.5"></div>
+      </div>
+
+      <!-- Análisis Corporal -->
+      <div class="vice-card rounded-3xl p-5 sm:p-6 space-y-4">
+        <h3 class="font-display italic font-black text-2xl uppercase text-white">Análisis <span class="text-gradient-vice">Corporal</span></h3>
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+          <div>
+            <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Peso (kg)</label>
+            <input id="body-weight" type="number" step="0.1" onchange="saveAndRenderBody()" class="w-full bg-[#06030d] border border-pink-500/35 rounded-xl px-3 py-2 text-sm font-bold text-white" />
+          </div>
+          <div>
+            <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Altura (cm)</label>
+            <input id="body-height" type="number" onchange="saveAndRenderBody()" class="w-full bg-[#06030d] border border-pink-500/35 rounded-xl px-3 py-2 text-sm font-bold text-white" />
+          </div>
+          <div>
+            <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Edad</label>
+            <input id="body-age" type="number" onchange="saveAndRenderBody()" class="w-full bg-[#06030d] border border-pink-500/35 rounded-xl px-3 py-2 text-sm font-bold text-white" />
+          </div>
+          <div>
+            <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Sexo</label>
+            <select id="body-sex" onchange="saveAndRenderBody()" class="w-full bg-[#06030d] border border-pink-500/35 rounded-xl px-3 py-2 text-sm font-bold text-white">
+              <option value="male">Hombre</option>
+              <option value="female">Mujer</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Actividad</label>
+            <select id="body-activity" onchange="saveAndRenderBody()" class="w-full bg-[#06030d] border border-pink-500/35 rounded-xl px-3 py-2 text-sm font-bold text-white">
+              <option value="1.2">Sedentario</option>
+              <option value="1.375">Ligero (1-3d)</option>
+              <option value="1.55">Moderado (3-5d)</option>
+              <option value="1.725">Alto (6-7d)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Objetivo</label>
+            <select id="body-goal" onchange="saveAndRenderBody()" class="w-full bg-[#06030d] border border-cyan-400/40 rounded-xl px-3 py-2 text-sm font-bold text-white">
+              <option value="cut">Definición</option>
+              <option value="maintain">Mantenimiento</option>
+              <option value="bulk">Volumen</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div class="bg-[#06030d]/90 border border-white/10 rounded-2xl p-3 text-center">
+            <p class="text-[10px] uppercase font-bold text-slate-400">IMC</p>
+            <p id="res-bmi" class="font-display italic font-black text-3xl text-cyan-300">23.5</p>
+            <p id="res-bmi-label" class="text-[11px] text-slate-300">Normal</p>
+          </div>
+          <div class="bg-[#06030d]/90 border border-white/10 rounded-2xl p-3 text-center">
+            <p class="text-[10px] uppercase font-bold text-slate-400">TMB</p>
+            <p id="res-bmr" class="font-display italic font-black text-3xl text-pink-300">1680</p>
+            <p class="text-[11px] text-slate-400">kcal</p>
+          </div>
+          <div class="bg-[#06030d]/90 border border-amber-400/35 rounded-2xl p-3 text-center">
+            <p class="text-[10px] uppercase font-bold text-amber-300">Meta kcal</p>
+            <p id="res-tdee" class="font-display italic font-black text-3xl text-amber-300">2500</p>
+            <p id="res-goal-label" class="text-[11px] text-slate-300 truncate"></p>
+          </div>
+          <div class="bg-[#06030d]/90 border border-cyan-400/35 rounded-2xl p-3 text-center">
+            <p class="text-[10px] uppercase font-bold text-cyan-300">Agua</p>
+            <p class="font-display italic font-black text-3xl text-cyan-300"><span id="res-water">2.5</span>L</p>
+            <p class="text-[11px] text-slate-400">/ día</p>
+          </div>
+        </div>
+
+        <div class="bg-[#06030d]/85 border border-white/10 rounded-2xl p-4 space-y-2">
+          <div class="flex justify-between text-[10px] font-bold uppercase text-slate-400">
+            <span>Bajo</span><span class="text-emerald-300">Normal</span><span class="text-amber-300">Sobrepeso</span><span class="text-pink-400">Obesidad</span>
+          </div>
+          <div class="relative w-full h-3 rounded-full bg-gradient-to-r from-cyan-400 via-emerald-400 via-amber-400 to-pink-500">
+            <div id="bmi-marker" class="w-4 h-4 rounded-full bg-white border-2 border-slate-950 absolute top-1/2 -translate-y-1/2 -translate-x-1/2 transition-all" style="left:42%"></div>
+          </div>
+          <div class="grid grid-cols-3 gap-2 pt-2 text-center">
+            <div class="bg-[#0f091f] rounded-xl p-2 border border-pink-500/25"><p class="text-[10px] font-bold text-pink-300">Prot</p><p class="font-display italic font-black text-xl text-white"><span id="macro-p">130</span>g</p></div>
+            <div class="bg-[#0f091f] rounded-xl p-2 border border-cyan-400/25"><p class="text-[10px] font-bold text-cyan-300">Carbos</p><p class="font-display italic font-black text-xl text-white"><span id="macro-c">280</span>g</p></div>
+            <div class="bg-[#0f091f] rounded-xl p-2 border border-amber-400/25"><p class="text-[10px] font-bold text-amber-300">Grasas</p><p class="font-display italic font-black text-xl text-white"><span id="macro-f">70</span>g</p></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PRs Totales -->
+      <div class="vice-card vice-card-purple rounded-3xl p-5 space-y-3">
+        <h3 class="font-display italic font-black text-2xl uppercase text-white">Récords Personales <span class="text-amber-300">(PRs)</span></h3>
+        <div id="profile-prs-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+      </div>
+
+      <!-- Respaldo y Pruebas de Brecha -->
+      <div class="vice-card rounded-3xl p-5 space-y-3">
+        <h3 class="font-display italic font-black text-2xl uppercase text-white">Respaldo y <span class="text-pink-400">Datos</span></h3>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" onclick="exportData()" class="px-4 py-2 rounded-xl bg-cyan-500/15 border border-cyan-400/40 text-cyan-300 text-xs font-bold uppercase">Exportar JSON</button>
+          <label class="cursor-pointer px-4 py-2 rounded-xl bg-white/10 border border-white/20 text-white text-xs font-bold uppercase">
+            Importar JSON
+            <input type="file" accept="application/json" class="hidden" onchange="importData(event)" />
+          </label>
+          <button type="button" onclick="simulateMissedTwoDays()" class="px-4 py-2 rounded-xl bg-pink-500/15 border border-pink-500/40 text-pink-300 text-xs font-bold uppercase">Simular 2 días faltados</button>
+          <button type="button" onclick="simulateNextMissedDay()" class="px-4 py-2 rounded-xl bg-amber-500/15 border border-amber-400/40 text-amber-300 text-xs font-bold uppercase">+1 día faltado</button>
+          <button type="button" onclick="openModal('reset-modal')" class="px-4 py-2 rounded-xl bg-transparent border border-slate-600/60 text-slate-400 hover:text-pink-400 hover:border-pink-500/40 text-xs font-bold uppercase">Reiniciar progreso</button>
+        </div>
+      </div>
+
+      <!-- PWA Install Guide -->
+      <div class="vice-card vice-card-cyan rounded-3xl p-5 space-y-3">
+        <h3 class="font-display italic font-black text-2xl uppercase text-white">Instalar en pantalla de inicio</h3>
+        <p class="text-xs text-slate-300">Úsala como una app a pantalla completa en tu celular (sin barra del navegador):</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-slate-300">
+          <div class="bg-[#06030d]/85 border border-white/10 rounded-2xl p-3.5">
+            <p class="font-extrabold text-cyan-300 uppercase mb-1">Android (Chrome)</p>
+            <ol class="list-decimal list-inside space-y-1 text-[11px]">
+              <li>Abre <b>ViceFit</b> en <b>Chrome</b>.</li>
+              <li>Toca el menú de tres puntos (arriba a la derecha).</li>
+              <li>Selecciona <b>"Añadir a pantalla de inicio"</b> o <b>"Instalar app"</b>.</li>
+              <li>Confirma y aparecerá en tu cajón de apps.</li>
+            </ol>
+          </div>
+          <div class="bg-[#06030d]/85 border border-white/10 rounded-2xl p-3.5">
+            <p class="font-extrabold text-pink-300 uppercase mb-1">iPhone / iOS (Safari)</p>
+            <ol class="list-decimal list-inside space-y-1 text-[11px]">
+              <li>Abre <b>ViceFit</b> en <b>Safari</b>.</li>
+              <li>Toca el botón <b>Compartir</b> (cuadro con flecha arriba).</li>
+              <li>Baja y toca <b>"Añadir a pantalla de inicio"</b>.</li>
+              <li>Toca <b>Añadir</b> y quedará como app junto a tus demás iconos.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= NAVEGACIÓN INFERIOR MÓVIL ================= -->
+  <nav class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#06030d]/95 backdrop-blur-md border-t border-pink-500/30 px-1 py-2 grid grid-cols-5">
+    <button type="button" data-tab="stats" onclick="switchTab('stats')" class="mobile-nav-btn flex flex-col items-center gap-0.5 py-1 text-pink-400">
+      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      <span class="text-[10px] font-bold">Inicio</span>
+    </button>
+    <button type="button" data-tab="train" onclick="switchTab('train')" class="mobile-nav-btn flex flex-col items-center gap-0.5 py-1 text-slate-400">
+      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6.5 6.5h11M6.5 17.5h11M3 10v4M21 10v4M6 8v8M18 8v8"/></svg>
+      <span class="text-[10px] font-bold">Entrenar</span>
+    </button>
+    <button type="button" data-tab="missions" onclick="switchTab('missions')" class="mobile-nav-btn flex flex-col items-center gap-0.5 py-1 text-slate-400">
+      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg>
+      <span class="text-[10px] font-bold">Misiones</span>
+    </button>
+    <button type="button" data-tab="meals" onclick="switchTab('meals')" class="mobile-nav-btn flex flex-col items-center gap-0.5 py-1 text-slate-400">
+      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>
+      <span class="text-[10px] font-bold">Comidas</span>
+    </button>
+    <button type="button" data-tab="profile" onclick="switchTab('profile')" class="mobile-nav-btn flex flex-col items-center gap-0.5 py-1 text-slate-400">
+      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      <span class="text-[10px] font-bold">Perfil</span>
+    </button>
+  </nav>
+
+  <!-- ================= ÚNICO BLOQUE DE SCRIPT LIMPIO ================= -->
+  <script>
+    const STORAGE_KEY = 'vicefit_data_v1';
+    const TODAY = new Date().toISOString().split('T')[0];
+
+    const ICON_SOUND_ON = '<svg class="w-4 h-4 neon-glow-cyan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>';
+    const ICON_SOUND_OFF = '<svg class="w-4 h-4 text-slate-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>';
+    const ICON_TRASH = '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>';
+
+    const AVATAR_PRESETS = [
+      {
+        id: 'bolt',
+        bg: 'linear-gradient(135deg,#ff2a85,#ff9e00)',
+        svg: '<svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>'
+      },
+      {
+        id: 'palm',
+        bg: 'linear-gradient(135deg,#00f0ff,#9d4edd)',
+        svg: '<svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>'
+      },
+      {
+        id: 'fire',
+        bg: 'linear-gradient(135deg,#ff9e00,#ff2a85)',
+        svg: '<svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>'
+      },
+      {
+        id: 'crown',
+        bg: 'linear-gradient(135deg,#ffd166,#ff2a85)',
+        svg: '<svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2 4l3 12h14l3-12-6 7-4-7-4 7-6-7zm3 16h14"/></svg>'
+      },
+      {
+        id: 'shield',
+        bg: 'linear-gradient(135deg,#00f0ff,#0077ff)',
+        svg: '<svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>'
+      },
+      {
+        id: 'star',
+        bg: 'linear-gradient(135deg,#9d4edd,#ff2a85)',
+        svg: '<svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>'
+      }
+    ];
+
+    const DAY_LABELS = [
+      { idx: 1, name: 'Lun' },
+      { idx: 2, name: 'Mar' },
+      { idx: 3, name: 'Mié' },
+      { idx: 4, name: 'Jue' },
+      { idx: 5, name: 'Vie' },
+      { idx: 6, name: 'Sáb' },
+      { idx: 0, name: 'Dom' }
+    ];
+
+    const GROUP_ICONS = {
+      pecho: '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>',
+      espalda: '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>',
+      pierna: '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>',
+      hombro: '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>',
+      brazo: '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6.5 6.5h11M6.5 17.5h11M3 10v4M21 10v4M6 8v8M18 8v8"/></svg>',
+      cardio: '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>'
+    };
+
+    // 240 ejercicios base (40 por grupo muscular)
+    const MUSCLE_GROUPS = [
+      {
+        id: 'pecho', name: 'Pecho', xpType: 'strength',
+        exercises: [
+          'Press plano con barra', 'Press inclinado con barra', 'Press declinado con barra',
+          'Press plano con mancuernas', 'Press inclinado con mancuernas', 'Press declinado con mancuernas',
+          'Press en máquina de pecho', 'Press inclinado en máquina', 'Press declinado en máquina',
+          'Press cerrado con mancuernas (Hex)', 'Press guillotina en barra', 'Press en suelo (Floor Press)',
+          'Aperturas planas con mancuernas', 'Aperturas inclinadas con mancuernas', 'Aperturas en máquina (Peck Deck)',
+          'Cruce en polea alta', 'Cruce en polea media', 'Cruce en polea baja',
+          'Fondos en paralelas (pecho)', 'Flexiones clásicas', 'Flexiones declinadas',
+          'Flexiones inclinadas', 'Flexiones diamante', 'Flexiones con palmada', 'Pull-over con mancuerna',
+          'Press Larsen con barra', 'Press Spoto con barra', 'Flexiones arquero',
+          'Aperturas con cable unilateral', 'Press con bandas de resistencia',
+          'Press en máquina Smith inclinado', 'Press en máquina Smith plano', 'Press en máquina Smith declinado',
+          'Flexiones con pies elevados', 'Flexiones pica (Pike push-ups)', 'Cruce en polea sentado',
+          'Aperturas inclinadas en polea', 'Press mancuernas agarre neutro', 'Flexiones sobre nudillos',
+          'Press isométrico con mancuernas'
+        ]
+      },
+      {
+        id: 'espalda', name: 'Espalda', xpType: 'strength',
+        exercises: [
+          'Dominadas pronas', 'Dominadas supinas', 'Dominadas neutras',
+          'Dominadas asistidas en máquina', 'Jalón al pecho abierto', 'Jalón agarre estrecho',
+          'Jalón agarre supino', 'Jalón unilateral en polea', 'Remo con barra',
+          'Remo Pendlay', 'Remo con mancuerna a una mano', 'Remo en banco inclinado',
+          'Remo en polea baja (gironda)', 'Remo en máquina T', 'Remo Hammer unilateral',
+          'Remo invertido en barra', 'Remo Meadows con barra', 'Pull-over en polea alta',
+          'Face Pull', 'Hiperextensiones lumbares', 'Buenos días con barra',
+          'Encogimientos con barra', 'Encogimientos en polea', 'Superman isométrico', 'Remo en anillas',
+          'Remo Kroc con mancuerna', 'Remo Seal en banco plano', 'Jalón con cuerda tras nuca',
+          'Dominadas australianas', 'Encogimientos en máquina Smith',
+          'Jalón al pecho barra angular', 'Remo en máquina convergente', 'Remo mancuernas banco plano',
+          'Pull-over mancuerna cruzado', 'Hiperextensiones con disco', 'Remo polea baja con cuerda',
+          'Encogimientos mancuernas pesados', 'Dominadas comando', 'Remo barra en máquina Smith',
+          'Extensión lumbar en máquina'
+        ]
+      },
+      {
+        id: 'pierna', name: 'Pierna', xpType: 'strength',
+        exercises: [
+          'Sentadilla libre con barra', 'Sentadilla frontal', 'Sentadilla Goblet',
+          'Sentadilla búlgara', 'Sentadilla Hack en máquina', 'Sentadilla en máquina Smith',
+          'Sentadilla sumo con mancuerna', 'Sentadilla sissy', 'Prensa de piernas 45°',
+          'Prensa horizontal', 'Extensión de cuádriceps', 'Curl femoral tumbado',
+          'Curl femoral sentado', 'Curl femoral unilateral de pie', 'Peso muerto convencional',
+          'Peso muerto rumano', 'Peso muerto sumo', 'Hip Thrust con barra',
+          'Puente de glúteo unilateral', 'Zancadas caminando', 'Zancadas hacia atrás',
+          'Step-ups en banco', 'Aducción en máquina', 'Abducción en máquina', 'Elevación de talones de pie',
+          'Elevación de talones sentado', 'Sentadilla en cajón (Box Squat)', 'Patada de glúteo en polea',
+          'Peso muerto rumano unilateral', 'Sentadilla isométrica en pared',
+          'Hip Thrust en máquina', 'Prensa unilateral a una pierna', 'Zancadas laterales (Cossack)',
+          'Peso muerto rumano mancuernas', 'Sentadilla con pausa', 'Extensión cuádriceps unilateral',
+          'Elevación de talones en prensa', 'Glute Bridge con barra', 'Sentadilla Zercher',
+          'Patada lateral glúteo en polea'
+        ]
+      },
+      {
+        id: 'hombro', name: 'Hombro', xpType: 'strength',
+        exercises: [
+          'Press militar barra de pie', 'Press militar sentado barra', 'Press militar con mancuernas',
+          'Press Arnold', 'Press en máquina de hombros', 'Press Landmine unilateral',
+          'Press tras nuca controlado', 'Elevaciones laterales mancuernas', 'Elevaciones laterales en polea',
+          'Elevaciones laterales en máquina', 'Elevaciones laterales inclinadas', 'Elevaciones frontales mancuernas',
+          'Elevaciones frontales con disco', 'Elevaciones frontales en polea', 'Elevaciones frontales con barra',
+          'Pájaros con mancuernas', 'Peck Deck invertido', 'Pájaros en polea alta',
+          'Remo al mentón con barra Z', 'Remo al mentón con mancuernas', 'Face Pull deltoide posterior',
+          'Y-Raises en banco inclinado', 'Encogimientos con mancuernas', 'Rotación externa en polea', 'Caminata del granjero',
+          'Press Bradford con barra', 'Elevación lateral Egipcia', 'Cruces invertidos en polea',
+          'Press con Kettlebell de pie', 'Vuelos laterales sentado',
+          'Press militar máquina Smith', 'Elevaciones laterales con pausa', 'Pájaros apoyado en banco',
+          'Elevación frontal con cuerda', 'Press cubano con mancuernas', 'Vuelos laterales con banda',
+          'Press hombro unilateral', 'Elevación posterior en máquina', 'Press con barra en suelo',
+          'Caminata mancuernas sobre cabeza'
+        ]
+      },
+      {
+        id: 'brazo', name: 'Brazo', xpType: 'strength',
+        exercises: [
+          'Curl con barra recta', 'Curl con barra Z', 'Curl alterno con mancuernas',
+          'Curl martillo', 'Curl predicador (Scott)', 'Curl concentrado',
+          'Curl inclinado con mancuernas', 'Curl araña (Spider curl)', 'Curl polea baja con cuerda',
+          'Curl inverso (antebrazo)', 'Curl 21s', 'Curl Zottman',
+          'Curl polea alta doble bíceps', 'Extensión tríceps con cuerda', 'Extensión tríceps barra recta',
+          'Extensión tríceps barra V', 'Extensión unilateral en polea', 'Press francés con barra Z',
+          'Rompecráneos con mancuernas', 'Extensión tras nuca mancuerna', 'Extensión tras nuca en polea',
+          'Fondos en banco', 'Fondos en paralelas (tríceps)', 'Patada tríceps con mancuerna', 'Press agarre cerrado',
+          'Curl en máquina predicador', 'Curl bayesiano en polea', 'Extensión Katana en polea',
+          'Flexiones de muñeca con barra', 'Press JM con barra',
+          'Curl martillo en polea cuerda', 'Curl concentrado en banco', 'Extensión tríceps a dos manos',
+          'Patada de tríceps en polea', 'Curl mancuernas simultáneo', 'Extensión tríceps en máquina',
+          'Curl antebrazo inverso polea', 'Press francés con mancuernas', 'Curl drag con barra',
+          'Extensión de tríceps con banda'
+        ]
+      },
+      {
+        id: 'cardio', name: 'Cardio/Core', xpType: 'cardio',
+        exercises: [
+          'Cuerda / Saltar comba', 'Carrera en cinta (constante)', 'Sprints en cinta (HIIT)',
+          'Caminata inclinada', 'Bicicleta estática HIIT', 'Escaladora / Stairmaster',
+          'Elíptica', 'Remo ergómetro', 'Air Bike / Assault Bike',
+          'Burpees', 'Mountain Climbers', 'Jumping Jacks',
+          'High Knees (rodillas arriba)', 'Saltos al cajón (Box Jumps)', 'Battle Ropes',
+          'Kettlebell Swings', 'Plancha abdominal', 'Plancha lateral',
+          'Crunch en polea alta', 'Crunch en bicicleta', 'Elevación piernas colgado',
+          'Rueda abdominal', 'Giros rusos con disco', 'Dead Bug', 'Hollow Body Hold',
+          'Skaters laterales', 'Thrusters con mancuernas', 'Toques hombro en plancha',
+          'V-Ups abdominales', 'Sprint en bicicleta (Tabata)',
+          'Trote al aire libre', 'Caminata rápida', 'Elevación piernas en suelo',
+          'Crunch en colchoneta', 'Plancha elevación de pierna', 'Burpees con flexión',
+          'Zancadas con salto', 'Sprints en pista / calle', 'Tijeras (Flutter kicks)',
+          'Paseo del granjero rápido'
+        ]
+      }
+    ];
+
+    // 8 comidas por categoría en cada objetivo
+    const MEAL_PLANS = {
+      cut: [
+        { id: 'c1', slot: 'Desayuno', name: 'Huevos revueltos con avena', kcal: 380, p: 30, c: 32, f: 14, items: '3 huevos + 1 clara, 40g avena en agua, canela.' },
+        { id: 'c2', slot: 'Desayuno', name: 'Tostada integral y claras', kcal: 340, p: 26, c: 28, f: 12, items: '2 panes integrales, 4 claras + 1 huevo y aguacate.' },
+        { id: 'c3', slot: 'Desayuno', name: 'Batido verde proteico', kcal: 320, p: 28, c: 30, f: 8, items: 'Yogur griego, espinaca, manzana verde y chía.' },
+        { id: 'c4', slot: 'Desayuno', name: 'Omelette de champiñones y pavo', kcal: 330, p: 34, c: 12, f: 15, items: '2 huevos + 3 claras, 80g pavo y champiñones.' },
+        { id: 'c5', slot: 'Desayuno', name: 'Bowl yogur griego y frutos rojos', kcal: 300, p: 24, c: 30, f: 8, items: '200g yogur griego, moras, fresas y nueces.' },
+        { id: 'c6', slot: 'Desayuno', name: 'Tortilla de avena y claras', kcal: 350, p: 29, c: 34, f: 9, items: '5 claras, 45g avena molida y fresas.' },
+        { id: 'c7', slot: 'Desayuno', name: 'Arepa light con claras', kcal: 335, p: 27, c: 35, f: 9, items: '1 arepa delgada, 4 claras + 1 huevo y tomate.' },
+        { id: 'c8', slot: 'Desayuno', name: 'Pudín de chía proteico', kcal: 310, p: 25, c: 26, f: 11, items: 'Chía, yogur griego natural y arándanos.' },
+        { id: 'c9', slot: 'Almuerzo', name: 'Pechuga plancha con arroz', kcal: 480, p: 45, c: 45, f: 11, items: '180g pechuga, 100g arroz y ensalada.' },
+        { id: 'c10', slot: 'Almuerzo', name: 'Tilapia al horno con batata', kcal: 430, p: 42, c: 38, f: 9, items: '200g tilapia, 140g batata y espárragos.' },
+        { id: 'c11', slot: 'Almuerzo', name: 'Bowl carne magra y quinua', kcal: 490, p: 40, c: 42, f: 15, items: '150g carne magra, 100g quinua y pepino.' },
+        { id: 'c12', slot: 'Almuerzo', name: 'Ensalada César fit con pollo', kcal: 420, p: 44, c: 16, f: 18, items: '180g pollo, lechuga romana y parmesano.' },
+        { id: 'c13', slot: 'Almuerzo', name: 'Atún salteado con arroz', kcal: 460, p: 38, c: 46, f: 12, items: '2 latas atún, 110g arroz y pimentón.' },
+        { id: 'c14', slot: 'Almuerzo', name: 'Pavo plancha con lentejas', kcal: 470, p: 46, c: 42, f: 10, items: '170g pavo, 130g lentejas y tomate.' },
+        { id: 'c15', slot: 'Almuerzo', name: 'Ceviche pescado con papa', kcal: 410, p: 40, c: 36, f: 8, items: '200g pescado blanco, limón y 120g papa.' },
+        { id: 'c16', slot: 'Almuerzo', name: 'Pollo al limón y calabacín', kcal: 455, p: 44, c: 40, f: 11, items: '180g pechuga, calabacín y 100g arroz.' },
+        { id: 'c17', slot: 'Cena', name: 'Ensalada de atún y papa', kcal: 360, p: 35, c: 28, f: 10, items: '2 latas atún, 120g papa y cebolla.' },
+        { id: 'c18', slot: 'Cena', name: 'Wok de pollo y brócoli', kcal: 350, p: 38, c: 18, f: 12, items: '170g pollo, brócoli y champiñones.' },
+        { id: 'c19', slot: 'Cena', name: 'Omelette espinaca y cuajada', kcal: 330, p: 30, c: 8, f: 18, items: '2 huevos + 3 claras, espinaca y cuajada.' },
+        { id: 'c20', slot: 'Cena', name: 'Crema ahuyama y pollo', kcal: 340, p: 34, c: 26, f: 9, items: 'Crema ligera y 140g pollo desmechado.' },
+        { id: 'c21', slot: 'Cena', name: 'Merluza plancha y ensalada', kcal: 310, p: 36, c: 12, f: 11, items: '200g merluza, aguacate y ensalada verde.' },
+        { id: 'c22', slot: 'Cena', name: 'Wrap lechuga y carne magra', kcal: 360, p: 35, c: 14, f: 16, items: '150g carne en hojas de lechuga.' },
+        { id: 'c23', slot: 'Cena', name: 'Brochetas pavo y pimentón', kcal: 340, p: 39, c: 15, f: 12, items: '180g pavo, cebolla y pimentón.' },
+        { id: 'c24', slot: 'Cena', name: 'Salmón ligero y espárragos', kcal: 375, p: 34, c: 10, f: 20, items: '150g salmón al horno y espárragos.' },
+        { id: 'c25', slot: 'Snack', name: 'Yogur griego con fresas', kcal: 190, p: 18, c: 16, f: 5, items: '170g yogur griego y fresas.' },
+        { id: 'c26', slot: 'Snack', name: 'Manzana con maní', kcal: 210, p: 6, c: 24, f: 11, items: '1 manzana verde y 1 cda crema maní.' },
+        { id: 'c27', slot: 'Snack', name: 'Gelatina y queso cottage', kcal: 160, p: 19, c: 8, f: 4, items: '150g cottage y gelatina sin azúcar.' },
+        { id: 'c28', slot: 'Snack', name: 'Huevos cocidos con pimienta', kcal: 155, p: 13, c: 1, f: 11, items: '2 huevos duros con sal marina.' },
+        { id: 'c29', slot: 'Snack', name: 'Vegetales con hummus', kcal: 180, p: 6, c: 20, f: 8, items: 'Pepino, zanahoria y 2 cdas hummus.' },
+        { id: 'c30', slot: 'Snack', name: 'Almendras y café negro', kcal: 175, p: 6, c: 6, f: 15, items: '30g almendras y café sin azúcar.' },
+        { id: 'c31', slot: 'Snack', name: 'Edamame al vapor', kcal: 185, p: 16, c: 14, f: 7, items: '150g edamame cocido.' },
+        { id: 'c32', slot: 'Snack', name: 'Mandarina con pavo', kcal: 165, p: 17, c: 16, f: 3, items: '2 mandarinas y 4 lonjas pavo.' }
+      ],
+      maintain: [
+        { id: 'm1', slot: 'Desayuno', name: 'Huevos, pan y aguacate', kcal: 470, p: 28, c: 42, f: 20, items: '3 huevos, 2 panes integrales y ½ aguacate.' },
+        { id: 'm2', slot: 'Desayuno', name: 'Arepa con carne y huevo', kcal: 510, p: 34, c: 48, f: 18, items: '1 arepa, 100g carne desmechada y 1 huevo.' },
+        { id: 'm3', slot: 'Desayuno', name: 'Pancakes de avena y banano', kcal: 450, p: 26, c: 58, f: 11, items: '60g avena, 1 banano y 2 huevos.' },
+        { id: 'm4', slot: 'Desayuno', name: 'Sándwich integral de huevo', kcal: 460, p: 28, c: 40, f: 20, items: '2 panes integrales, 2 huevos y queso.' },
+        { id: 'm5', slot: 'Desayuno', name: 'Parfait yogur y granola', kcal: 440, p: 24, c: 56, f: 12, items: '200g yogur griego, granola y banano.' },
+        { id: 'm6', slot: 'Desayuno', name: 'Tostadas francesas fit', kcal: 480, p: 27, c: 54, f: 16, items: '2 panes, 2 huevos, leche y fresas.' },
+        { id: 'm7', slot: 'Desayuno', name: 'Wrap huevo y pavo', kcal: 465, p: 32, c: 42, f: 18, items: 'Tortilla integral, 3 huevos y 60g pavo.' },
+        { id: 'm8', slot: 'Desayuno', name: 'Avena cocida con maní', kcal: 490, p: 22, c: 62, f: 16, items: '70g avena, leche, maní y banano.' },
+        { id: 'm9', slot: 'Almuerzo', name: 'Carne, lentejas y arroz', kcal: 620, p: 46, c: 64, f: 18, items: '160g carne, 120g arroz y 120g lentejas.' },
+        { id: 'm10', slot: 'Almuerzo', name: 'Pollo curry y arroz basmati', kcal: 590, p: 44, c: 60, f: 17, items: '180g pollo, 140g arroz y verduras.' },
+        { id: 'm11', slot: 'Almuerzo', name: 'Salmón con papa criolla', kcal: 640, p: 40, c: 48, f: 30, items: '160g salmón, 180g papa y aguacate.' },
+        { id: 'm12', slot: 'Almuerzo', name: 'Lomo cerdo con puré', kcal: 580, p: 45, c: 52, f: 18, items: '170g lomo, 200g puré y brócoli.' },
+        { id: 'm13', slot: 'Almuerzo', name: 'Arroz con pollo clásico fit', kcal: 610, p: 42, c: 68, f: 16, items: 'Arroz, 160g pollo y aguacate.' },
+        { id: 'm14', slot: 'Almuerzo', name: 'Fajitas res integrales', kcal: 600, p: 44, c: 56, f: 20, items: '160g res, 2 tortillas y guacamole.' },
+        { id: 'm15', slot: 'Almuerzo', name: 'Pasta al pesto con pollo', kcal: 615, p: 43, c: 64, f: 19, items: '180g pasta, 160g pollo y pesto.' },
+        { id: 'm16', slot: 'Almuerzo', name: 'Bowl mexicano pollo y frijol', kcal: 605, p: 44, c: 62, f: 18, items: '160g pollo, frijol negro y arroz.' },
+        { id: 'm17', slot: 'Cena', name: 'Pollo salteado con papa', kcal: 500, p: 42, c: 46, f: 14, items: '160g pollo, 180g papa y verduras.' },
+        { id: 'm18', slot: 'Cena', name: 'Wrap integral de pavo', kcal: 460, p: 34, c: 42, f: 15, items: 'Tortilla, 130g pavo y aguacate.' },
+        { id: 'm19', slot: 'Cena', name: 'Pasta corta con atún', kcal: 540, p: 38, c: 58, f: 16, items: '160g pasta y 1.5 latas atún.' },
+        { id: 'm20', slot: 'Cena', name: 'Arepa con pollo y aguacate', kcal: 490, p: 36, c: 46, f: 17, items: '1 arepa, 130g pollo y ¼ aguacate.' },
+        { id: 'm21', slot: 'Cena', name: 'Pescado ajillo con quinua', kcal: 510, p: 40, c: 44, f: 18, items: '180g pescado y 130g quinua.' },
+        { id: 'm22', slot: 'Cena', name: 'Bowl huevo y arroz', kcal: 480, p: 28, c: 52, f: 16, items: '3 huevos, 140g arroz y vegetales.' },
+        { id: 'm23', slot: 'Cena', name: 'Tacos suaves de carne', kcal: 520, p: 36, c: 48, f: 19, items: '3 tortillas, 140g carne y guacamole.' },
+        { id: 'm24', slot: 'Cena', name: 'Crema tomate y sándwich', kcal: 495, p: 35, c: 50, f: 15, items: 'Crema casera y sándwich de pollo.' },
+        { id: 'm25', slot: 'Snack', name: 'Batido yogur y avena', kcal: 290, p: 22, c: 36, f: 6, items: '150g yogur, 40g avena y banano.' },
+        { id: 'm26', slot: 'Snack', name: 'Sándwich pavo y queso', kcal: 280, p: 20, c: 28, f: 9, items: '2 panes integrales, pavo y queso.' },
+        { id: 'm27', slot: 'Snack', name: 'Frutos secos y fruta', kcal: 260, p: 8, c: 24, f: 16, items: '30g nueces y 1 fruta.' },
+        { id: 'm28', slot: 'Snack', name: 'Tostada cottage y miel', kcal: 250, p: 18, c: 28, f: 7, items: '1 tostada, 120g cottage y miel.' },
+        { id: 'm29', slot: 'Snack', name: 'Banano con crema maní', kcal: 270, p: 7, c: 32, f: 14, items: '1 banano y 1.5 cdas maní.' },
+        { id: 'm30', slot: 'Snack', name: 'Atún con galletas', kcal: 265, p: 24, c: 24, f: 8, items: '1 lata atún y 4 galletas integrales.' },
+        { id: 'm31', slot: 'Snack', name: 'Smoothie fresa y chía', kcal: 275, p: 14, c: 38, f: 7, items: 'Leche, fresas, chía y miel.' },
+        { id: 'm32', slot: 'Snack', name: 'Palomitas con queso', kcal: 245, p: 9, c: 30, f: 10, items: 'Palomitas caseras y parmesano.' }
+      ],
+      bulk: [
+        { id: 'b1', slot: 'Desayuno', name: 'Tazón avena y 4 huevos', kcal: 680, p: 38, c: 78, f: 22, items: '4 huevos, 80g avena, banano y maní.' },
+        { id: 'b2', slot: 'Desayuno', name: 'Arepa doble, huevo y queso', kcal: 710, p: 36, c: 82, f: 25, items: '2 arepas, 3 huevos y 40g queso.' },
+        { id: 'b3', slot: 'Desayuno', name: 'French toast proteico', kcal: 640, p: 34, c: 80, f: 19, items: '3 panes, 3 huevos, leche y miel.' },
+        { id: 'b4', slot: 'Desayuno', name: 'Tortilla con papa y aguacate', kcal: 690, p: 36, c: 68, f: 28, items: '4 huevos, 150g papa y ½ aguacate.' },
+        { id: 'b5', slot: 'Desayuno', name: 'Pancakes avena y maní', kcal: 700, p: 30, c: 92, f: 22, items: '90g avena, banano y 2 cdas maní.' },
+        { id: 'b6', slot: 'Desayuno', name: 'Calentado con carne y huevo', kcal: 740, p: 42, c: 84, f: 24, items: 'Arroz, frijol, carne y 2 huevos.' },
+        { id: 'b7', slot: 'Desayuno', name: 'Bagel huevos y pavo', kcal: 695, p: 38, c: 76, f: 24, items: '1 bagel, 3 huevos, pavo y aguacate.' },
+        { id: 'b8', slot: 'Desayuno', name: 'Waffles avena con yogur', kcal: 670, p: 32, c: 88, f: 18, items: '90g avena, 2 huevos y yogur.' },
+        { id: 'b9', slot: 'Almuerzo', name: 'Carne, arroz y fríjoles', kcal: 840, p: 54, c: 96, f: 24, items: '200g carne, 200g arroz y fríjol.' },
+        { id: 'b10', slot: 'Almuerzo', name: 'Pollo teriyaki y plátano', kcal: 810, p: 52, c: 102, f: 20, items: '200g pollo, arroz y plátano.' },
+        { id: 'b11', slot: 'Almuerzo', name: 'Bandeja fit res y papa', kcal: 860, p: 56, c: 90, f: 28, items: '220g res, 250g papa y huevo.' },
+        { id: 'b12', slot: 'Almuerzo', name: 'Pasta boloñesa magra', kcal: 850, p: 52, c: 104, f: 22, items: '240g pasta y 200g carne molida.' },
+        { id: 'b13', slot: 'Almuerzo', name: 'Salmón, arroz y aguacate', kcal: 820, p: 48, c: 86, f: 30, items: '200g salmón, 200g arroz y aguacate.' },
+        { id: 'b14', slot: 'Almuerzo', name: 'Pollo cremoso con puré', kcal: 800, p: 54, c: 84, f: 26, items: '200g pechuga y 260g puré.' },
+        { id: 'b15', slot: 'Almuerzo', name: 'Lomo saltado arroz y papa', kcal: 845, p: 54, c: 94, f: 25, items: '200g lomo, arroz y papa.' },
+        { id: 'b16', slot: 'Almuerzo', name: 'Arroz camarones y plátano', kcal: 790, p: 48, c: 100, f: 20, items: '200g camarones y 220g arroz.' },
+        { id: 'b17', slot: 'Cena', name: 'Pollo con pasta y oliva', kcal: 720, p: 50, c: 82, f: 18, items: '200g pollo y 200g pasta.' },
+        { id: 'b18', slot: 'Cena', name: 'Burrito bowl carne y arroz', kcal: 750, p: 48, c: 84, f: 22, items: '180g carne, arroz y aguacate.' },
+        { id: 'b19', slot: 'Cena', name: 'Salmón con puré y queso', kcal: 730, p: 44, c: 68, f: 30, items: '180g salmón y 250g puré.' },
+        { id: 'b20', slot: 'Cena', name: 'Hamburguesa casera de res', kcal: 760, p: 48, c: 76, f: 26, items: '180g res magra y papa horno.' },
+        { id: 'b21', slot: 'Cena', name: 'Arepas pollo y guacamole', kcal: 700, p: 46, c: 74, f: 22, items: '2 arepas, 160g pollo y aguacate.' },
+        { id: 'b22', slot: 'Cena', name: 'Arroz chaufa de res', kcal: 740, p: 46, c: 88, f: 20, items: '200g arroz, 160g res y 2 huevos.' },
+        { id: 'b23', slot: 'Cena', name: 'Lasagna casera de pollo', kcal: 780, p: 50, c: 74, f: 28, items: 'Pasta lasagna, pollo y mozzarella.' },
+        { id: 'b24', slot: 'Cena', name: 'Quesadillas dobles de res', kcal: 735, p: 46, c: 72, f: 26, items: '2 tortillas, 160g res y guacamole.' },
+        { id: 'b25', slot: 'Snack', name: 'Yogur, avena y banano', kcal: 420, p: 24, c: 58, f: 10, items: '200g yogur, 60g avena y banano.' },
+        { id: 'b26', slot: 'Snack', name: 'Batido leche, banano y maní', kcal: 480, p: 20, c: 54, f: 21, items: 'Leche, 1 banano y 2 cdas maní.' },
+        { id: 'b27', slot: 'Snack', name: 'Tostadas atún y aguacate', kcal: 440, p: 32, c: 38, f: 18, items: '2 panes, atún y ½ aguacate.' },
+        { id: 'b28', slot: 'Snack', name: 'Sándwich doble de maní', kcal: 460, p: 16, c: 52, f: 22, items: '3 panes, 2 cdas maní y jalea.' },
+        { id: 'b29', slot: 'Snack', name: 'Bowl granola y nueces', kcal: 450, p: 15, c: 58, f: 18, items: '70g granola, leche y nueces.' },
+        { id: 'b30', slot: 'Snack', name: 'Avena nocturna chocolate', kcal: 470, p: 22, c: 64, f: 14, items: '70g avena, leche, cacao y banano.' },
+        { id: 'b31', slot: 'Snack', name: 'Batido hipercalórico', kcal: 510, p: 22, c: 62, f: 20, items: 'Leche, 50g avena, banano y nueces.' },
+        { id: 'b32', slot: 'Snack', name: 'Croissant pavo y queso', kcal: 430, p: 22, c: 44, f: 18, items: '1 croissant, 80g pavo y queso.' }
+      ]
+    };
+
+    const MISSIONS_DEF = [
+      { id: 'm_daily', title: 'Completa tu meta diaria', desc: 'Alcanza tu mínimo de ejercicios distintos hoy.', type: 'Diaria', rewards: { strength: 25, cardio: 15, focus: 20 } },
+      { id: 'm_upper', title: 'Entrena Pecho o Espalda', desc: 'Registra al menos 1 ejercicio de Pecho o Espalda.', type: 'Diaria', rewards: { strength: 40, focus: 15 } },
+      { id: 'm_cardio', title: 'Activa tu Cardio/Core', desc: 'Completa 1 ejercicio de Cardio o Core hoy.', type: 'Diaria', rewards: { cardio: 45, focus: 10 } },
+      { id: 'm_timer', title: 'Usa el temporizador de descanso', desc: 'Finaliza una cuenta regresiva de descanso.', type: 'Reto', rewards: { focus: 40 } }
+    ];
+
+    function defaultState() {
+      return {
+        authChosen: false,
+        onboarded: false,
+        name: 'Jugador',
+        accountEmail: '',
+        avatarType: 'preset',
+        avatarPreset: 'bolt',
+        avatarPhoto: null,
+        soundEnabled: true,
+        schedule: { days: [1, 2, 3, 4, 5], startTime: '18:00', endTime: '19:30' },
+        minExercises: 3,
+        lastTrainedDate: null,
+        lastEvaluatedDate: TODAY,
+        missedTrainingDays: 0,
+        lastPenaltyDate: null,
+        stats: {
+          strength: { level: 1, xp: 0 },
+          cardio: { level: 1, xp: 0 },
+          focus: { level: 1, xp: 0 }
+        },
+        streak: 0,
+        lastMissionPassedDate: null,
+        totalExercisesAllTime: 0,
+        todayDate: TODAY,
+        todayExercises: [],
+        todayTimerDone: false,
+        claimedMissions: [],
+        todayMealsDone: [],
+        customMealsToday: [],
+        customExercises: [],
+        prs: {},
+        customGoals: [
+          { id: 'g_default', stat: 'strength', target: 10, reward: 'Comida favorita o gusto especial', claimed: false }
+        ],
+        body: { weight: 72, height: 175, age: 24, sex: 'male', activity: '1.55', goal: 'maintain' }
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return defaultState();
+        const parsed = JSON.parse(raw);
+        const def = defaultState();
+        const merged = {
+          ...def,
+          ...parsed,
+          schedule: { ...def.schedule, ...(parsed.schedule || {}) },
+          stats: { ...def.stats, ...(parsed.stats || {}) },
+          body: { ...def.body, ...(parsed.body || {}) },
+          customGoals: Array.isArray(parsed.customGoals) ? parsed.customGoals : def.customGoals,
+          customMealsToday: Array.isArray(parsed.customMealsToday) ? parsed.customMealsToday : [],
+          customExercises: Array.isArray(parsed.customExercises) ? parsed.customExercises : [],
+          todayExercises: Array.isArray(parsed.todayExercises) ? parsed.todayExercises : [],
+          claimedMissions: Array.isArray(parsed.claimedMissions) ? parsed.claimedMissions : [],
+          todayMealsDone: Array.isArray(parsed.todayMealsDone) ? parsed.todayMealsDone : []
+        };
+        if (merged.todayDate !== TODAY) {
+          merged.todayDate = TODAY;
+          merged.todayExercises = [];
+          merged.todayTimerDone = false;
+          merged.claimedMissions = [];
+          merged.todayMealsDone = [];
+          merged.customMealsToday = [];
+        }
+        return merged;
+      } catch (e) {
+        return defaultState();
+      }
+    }
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appState)); } catch (e) {}
+    }
+
+    let appState = loadState();
+    let soundEnabled = appState.soundEnabled !== false;
+    let selectedGroupId = 'pecho';
+    let selectedMealCategory = 'Todos';
+    let mealShuffleSeed = 0;
+    let currentLogContext = null;
+    let currentLogSets = [{ weight: 20, reps: 10 }, { weight: 20, reps: 10 }, { weight: 20, reps: 10 }];
+    let currentMealDraft = null;
+    let timerSeconds = 60;
+    let timerInitial = 60;
+    let timerInterval = null;
+    let timerRunning = false;
+    let audioCtx = null;
+
+    // ================= AUDIO WEB API =================
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) audioCtx = new AC();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(() => {});
+      }
+      return audioCtx;
+    }
+    window.addEventListener('touchstart', getAudioCtx, { once: true, passive: true });
+    window.addEventListener('click', getAudioCtx, { once: true, passive: true });
+
+    function playTone(freq, offset, dur, type = 'triangle', vol = 0.13) {
+      if (!soundEnabled) return;
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      try {
+        const now = ctx.currentTime + offset;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now);
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(vol, now + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + dur + 0.02);
+      } catch (e) {}
+    }
+
+    function playSound(kind) {
+      if (!soundEnabled) return;
+      if (kind === 'click') playTone(520, 0, 0.06, 'sine', 0.08);
+      else if (kind === 'save') { playTone(440, 0, 0.1, 'triangle', 0.12); playTone(660, 0.08, 0.16, 'triangle', 0.14); }
+      else if (kind === 'levelup') { playTone(523, 0, 0.12); playTone(659, 0.1, 0.12); playTone(784, 0.2, 0.15); playTone(1046, 0.32, 0.3); }
+      else if (kind === 'mission') { playTone(392, 0, 0.14, 'sawtooth', 0.09); playTone(523, 0.12, 0.16); playTone(659, 0.24, 0.18); playTone(784, 0.38, 0.35); }
+      else if (kind === 'timer') { playTone(880, 0, 0.16, 'square', 0.09); playTone(880, 0.2, 0.16, 'square', 0.09); playTone(1174, 0.4, 0.28); }
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      appState.soundEnabled = soundEnabled;
+      saveState();
+      updateSoundBtn();
+      if (soundEnabled) playSound('click');
+      spawnHUD(soundEnabled ? 'Sonido activado' : 'Sonido silenciado', 'border-cyan-400 text-cyan-300');
+    }
+
+    function updateSoundBtn() {
+      const b = document.getElementById('sound-toggle-btn');
+      if (b) b.innerHTML = soundEnabled ? ICON_SOUND_ON : ICON_SOUND_OFF;
+    }
+
+    function testSound() {
+      soundEnabled = true;
+      appState.soundEnabled = true;
+      updateSoundBtn();
+      getAudioCtx();
+      playSound('levelup');
+      spawnHUD('Audio funcionando', 'border-amber-400 text-amber-300');
+    }
+
+    function spawnHUD(text, cls = 'border-cyan-400 text-cyan-300') {
+      const c = document.getElementById('hud-container');
+      if (!c) return;
+      const el = document.createElement('div');
+      el.className = `hud-pop vice-card px-3.5 py-2 rounded-xl border text-xs font-extrabold uppercase tracking-wider shadow-xl ${cls}`;
+      el.textContent = text;
+      c.appendChild(el);
+      setTimeout(() => el.remove(), 2700);
+    }
+
+    // ================= MODALES Y NAVEGACIÓN =================
+    function openModal(id) {
+      const el = document.getElementById(id);
+      if (el) { el.classList.remove('hidden'); el.classList.add('flex'); }
+    }
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      if (el) { el.classList.add('hidden'); el.classList.remove('flex'); }
+    }
+
+    function switchTab(tab) {
+      playSound('click');
+      document.querySelectorAll('.tab-content').forEach(s => s.classList.add('hidden'));
+      const target = document.getElementById('tab-' + tab);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.className = btn.dataset.tab === tab
+          ? 'nav-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-gradient-vice text-white'
+          : 'nav-btn px-3.5 py-2 rounded-xl text-xs font-bold text-slate-300 hover:text-white';
+      });
+      document.querySelectorAll('.mobile-nav-btn').forEach(btn => {
+        if (btn.dataset.tab === tab) { btn.classList.remove('text-slate-400'); btn.classList.add('text-pink-400'); }
+        else { btn.classList.remove('text-pink-400'); btn.classList.add('text-slate-400'); }
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ================= AUTH / REGISTRO =================
+    function handleGoogleSignIn() {
+      playSound('click');
+      document.getElementById('gsim-name').value = appState.name && appState.name !== 'Jugador' ? appState.name : '';
+      document.getElementById('gsim-email').value = appState.accountEmail || '';
+      openModal('google-sim-modal');
+    }
+
+    function submitSimulatedGoogle(e) {
+      e.preventDefault();
+      const name = document.getElementById('gsim-name').value.trim() || 'Jugador';
+      const email = document.getElementById('gsim-email').value.trim();
+      appState.name = name;
+      appState.accountEmail = email;
+      appState.authChosen = true;
+      saveState();
+      closeModal('google-sim-modal');
+      closeModal('auth-modal');
+      playSound('save');
+      renderAll();
+      if (!appState.onboarded) openOnboardingModal();
+      spawnHUD('Conectado con Google', 'border-emerald-400 text-emerald-300');
+    }
+
+    function enterAsGuest() {
+      playSound('click');
+      appState.authChosen = true;
+      saveState();
+      closeModal('auth-modal');
+      openOnboardingModal();
+    }
+
+    function openOnboardingModal() {
+      document.getElementById('ob-name').value = appState.name || '';
+      document.getElementById('ob-weight').value = appState.body.weight;
+      document.getElementById('ob-height').value = appState.body.height;
+      document.getElementById('ob-age').value = appState.body.age;
+      document.getElementById('ob-sex').value = appState.body.sex;
+      document.getElementById('ob-goal').value = appState.body.goal;
+      document.getElementById('ob-start-time').value = appState.schedule.startTime || '18:00';
+      document.getElementById('ob-end-time').value = appState.schedule.endTime || '19:30';
+      document.getElementById('ob-min-exercises').value = getMinExercises();
+      renderScheduleControls();
+      openModal('onboarding-modal');
+    }
+
+    function saveOnboarding(e) {
+      e.preventDefault();
+      appState.name = document.getElementById('ob-name').value.trim() || 'Jugador';
+      appState.authChosen = true;
+      appState.onboarded = true;
+      appState.body.weight = parseFloat(document.getElementById('ob-weight').value) || 72;
+      appState.body.height = parseFloat(document.getElementById('ob-height').value) || 175;
+      appState.body.age = parseInt(document.getElementById('ob-age').value, 10) || 24;
+      appState.body.sex = document.getElementById('ob-sex').value || 'male';
+      appState.body.goal = document.getElementById('ob-goal').value || 'maintain';
+      appState.schedule.startTime = document.getElementById('ob-start-time').value || '18:00';
+      appState.schedule.endTime = document.getElementById('ob-end-time').value || '19:30';
+      appState.minExercises = Math.max(3, parseInt(document.getElementById('ob-min-exercises').value, 10) || 3);
+      saveState();
+      loadBodyInputs();
+      closeModal('onboarding-modal');
+      playSound('levelup');
+      renderAll();
+      spawnHUD(`Bienvenido, ${appState.name}`, 'border-amber-400 text-amber-300');
+    }
+
+    // ================= XP / NIVELES =================
+    function getXpNeeded(lvl) { return 100 + (lvl - 1) * 40; }
+    function getPlayerLevel() {
+      return Math.max(1, Math.floor((appState.stats.strength.level + appState.stats.cardio.level + appState.stats.focus.level) / 3));
+    }
+    function getStatLevel(k) { return k === 'player' ? getPlayerLevel() : (appState.stats[k]?.level || 1); }
+
+    function addXP(statKey, amount) {
+      const s = appState.stats[statKey];
+      if (!s) return;
+      const labels = { strength: 'Fuerza', cardio: 'Cardio', focus: 'Concentración' };
+      const colors = { strength: 'border-pink-500 text-pink-300', cardio: 'border-cyan-400 text-cyan-300', focus: 'border-amber-400 text-amber-300' };
+      s.xp += amount;
+      let up = false;
+      while (s.xp >= getXpNeeded(s.level)) {
+        s.xp -= getXpNeeded(s.level);
+        s.level++;
+        up = true;
+      }
+      if (up) { playSound('levelup'); spawnHUD(`LEVEL UP ${labels[statKey]} NVL ${s.level}`, colors[statKey]); }
+      else spawnHUD(`+${amount} XP ${labels[statKey]}`, colors[statKey]);
+    }
+
+    function deductXP(statKey, amount) {
+      const s = appState.stats[statKey];
+      if (!s) return;
+      s.xp -= amount;
+      while (s.xp < 0) {
+        if (s.level > 1) { s.level--; s.xp += getXpNeeded(s.level); }
+        else { s.xp = 0; break; }
+      }
+    }
+
+    // ================= HORARIO / MÍNIMO / PENALIZACIÓN =================
+    function getMinExercises() { return Math.max(3, parseInt(appState.minExercises, 10) || 3); }
+
+    function setMinExercises(val) {
+      const v = Math.max(3, parseInt(val, 10) || 3);
+      appState.minExercises = v;
+      saveState();
+      const p = document.getElementById('profile-min-exercises');
+      const o = document.getElementById('ob-min-exercises');
+      if (p) p.value = v;
+      if (o) o.value = v;
+      renderAll();
+      playSound('click');
+      spawnHUD(`Meta diaria: ${v} ejercicios`, 'border-cyan-400 text-cyan-300');
+    }
+
+    function adjustMinExercises(delta) {
+      const next = Math.max(3, getMinExercises() + delta);
+      if (next === getMinExercises() && delta < 0) {
+        spawnHUD('Mínimo obligatorio: 3', 'border-amber-400 text-amber-300');
+        return;
+      }
+      setMinExercises(next);
+    }
+
+    function getPenaltyAmount(missed) {
+      if (missed <= 1) return 0;
+      if (missed === 2) return 50;
+      if (missed === 3) return 75;
+      return 100;
+    }
+
+    function toggleScheduleDay(dayIdx) {
+      playSound('click');
+      const idx = appState.schedule.days.indexOf(dayIdx);
+      if (idx === -1) appState.schedule.days.push(dayIdx);
+      else appState.schedule.days.splice(idx, 1);
+      saveState();
+      renderScheduleControls();
+      renderScheduleBanner();
+    }
+
+    function saveScheduleTimes() {
+      appState.schedule.startTime = document.getElementById('sched-start-time').value || '18:00';
+      appState.schedule.endTime = document.getElementById('sched-end-time').value || '19:30';
+      saveState();
+      renderScheduleControls();
+      renderScheduleBanner();
+      playSound('save');
+      spawnHUD('Horario guardado', 'border-cyan-400 text-cyan-300');
+    }
+
+    function formatDaysSummary(days) {
+      if (!days || !days.length) return 'Sin días';
+      if (days.length === 7) return 'Todos los días';
+      if (days.length === 5 && [1,2,3,4,5].every(d => days.includes(d))) return 'Lun–Vie';
+      return DAY_LABELS.filter(d => days.includes(d.idx)).map(d => d.name).join(', ');
+    }
+
+    function renderScheduleControls() {
+      const s = appState.schedule;
+      const html = DAY_LABELS.map(d => {
+        const active = s.days.includes(d.idx);
+        return `<button type="button" onclick="toggleScheduleDay(${d.idx})" class="py-2 rounded-xl text-xs font-extrabold uppercase border ${active ? 'bg-gradient-vice text-white border-pink-400' : 'bg-[#06030d] text-slate-400 border-white/10'}">${d.name.slice(0,2)}</button>`;
+      }).join('');
+      const el1 = document.getElementById('profile-schedule-days');
+      const el2 = document.getElementById('ob-schedule-days');
+      if (el1) el1.innerHTML = html;
+      if (el2) el2.innerHTML = html;
+      document.getElementById('sched-start-time').value = s.startTime;
+      document.getElementById('sched-end-time').value = s.endTime;
+      document.getElementById('profile-schedule-summary').textContent = `${formatDaysSummary(s.days)} • ${s.startTime}-${s.endTime}`;
+      document.getElementById('profile-min-exercises').value = getMinExercises();
+    }
+
+    function renderScheduleBanner() {
+      const c = document.getElementById('schedule-status-banner');
+      if (!c) return;
+      const s = appState.schedule;
+      const now = new Date();
+      const isTrainingDay = s.days.includes(now.getDay());
+      const minEx = getMinExercises();
+      const doneToday = appState.todayExercises.length >= minEx || appState.lastTrainedDate === TODAY;
+
+      if (!isTrainingDay) {
+        c.innerHTML = `<div class="vice-card vice-card-cyan rounded-2xl p-4 flex items-center gap-3"><div class="w-10 h-10 rounded-xl bg-cyan-500/15 border border-cyan-400/40 flex items-center justify-center text-cyan-300 shrink-0"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></div><div><p class="text-xs font-extrabold uppercase text-cyan-300">Día de descanso</p><p class="text-xs text-slate-300">Hoy no tienes entrenamiento programado. Recupera energías.</p></div></div>`;
+      } else if (doneToday) {
+        c.innerHTML = `<div class="vice-card rounded-2xl p-4 flex items-center gap-3 border border-emerald-400/50 bg-emerald-950/20"><div class="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-400/40 flex items-center justify-center text-emerald-300 shrink-0"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg></div><div><p class="text-xs font-extrabold uppercase text-emerald-300">Brecha segura hoy</p><p class="text-xs text-slate-300">Ya completaste tu entrenamiento de hoy (${s.startTime}–${s.endTime}).</p></div></div>`;
+      } else {
+        const cur = now.getHours() * 60 + now.getMinutes();
+        const [sh, sm] = s.startTime.split(':').map(Number);
+        const [eh, em] = s.endTime.split(':').map(Number);
+        const inWindow = cur >= (sh * 60 + sm) - 30 && cur <= (eh * 60 + em);
+        const rem = Math.max(0, minEx - appState.todayExercises.length);
+        const iconSvg = inWindow
+          ? '<svg class="w-5 h-5 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>'
+          : '<svg class="w-5 h-5 text-pink-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>';
+        c.innerHTML = `<div class="vice-card rounded-2xl p-4 border ${inWindow ? 'border-amber-400/70' : 'border-pink-500/50'} flex items-center justify-between gap-3"><div class="flex items-center gap-3"><div class="w-10 h-10 rounded-xl ${inWindow ? 'bg-amber-400/15 border-amber-400/40' : 'bg-pink-500/15 border-pink-500/40'} border flex items-center justify-center shrink-0">${iconSvg}</div><div><p class="text-xs font-extrabold uppercase ${inWindow ? 'text-amber-300' : 'text-pink-300'}">${inWindow ? '¡Es tu hora de entrenar!' : 'Brecha de entrenamiento bajando'}</p><p class="text-xs text-slate-300">Horario: ${s.startTime}–${s.endTime}. Te faltan <b class="text-cyan-300">${rem}/${minEx}</b> ejercicios.</p></div></div><button type="button" onclick="switchTab('train')" class="bg-gradient-vice text-white text-[11px] font-black uppercase px-3 py-1.5 rounded-xl shrink-0">Ir</button></div>`;
+      }
+    }
+
+    function applyPenalty(missedCount) {
+      const amt = getPenaltyAmount(missedCount);
+      deductXP('strength', amt);
+      deductXP('cardio', amt);
+      deductXP('focus', amt);
+      appState.streak = 0;
+      appState.lastPenaltyDate = TODAY;
+      appState.missedTrainingDays = missedCount;
+      saveState();
+      document.getElementById('penalty-modal-desc').innerHTML = `Faltaste a <b class="text-pink-300">${missedCount} días programados seguidos</b>. Tu racha volvió a 0d y se descontaron <b class="text-pink-300">-${amt} XP</b> en cada atributo.`;
+      document.getElementById('penalty-xp-strength').textContent = `-${amt} XP`;
+      document.getElementById('penalty-xp-cardio').textContent = `-${amt} XP`;
+      document.getElementById('penalty-xp-focus').textContent = `-${amt} XP`;
+      openModal('penalty-modal');
+      playSound('timer');
+      renderAll();
+    }
+
+    function simulateMissedTwoDays() { appState.lastPenaltyDate = null; applyPenalty(2); }
+    function simulateNextMissedDay() { appState.lastPenaltyDate = null; applyPenalty(Math.max(2, (appState.missedTrainingDays || 1) + 1)); }
+
+    function evaluateMissedTrainingDays() {
+      if (appState.lastPenaltyDate === TODAY || appState.lastEvaluatedDate === TODAY) return;
+      const lastEval = appState.lastEvaluatedDate || TODAY;
+      let missed = appState.missedTrainingDays || 0;
+      const cursor = new Date(lastEval + 'T12:00:00');
+      const todayD = new Date(TODAY + 'T12:00:00');
+      while (cursor < todayD) {
+        const dStr = cursor.toISOString().split('T')[0];
+        if (appState.schedule.days.includes(cursor.getDay())) {
+          missed = appState.lastTrainedDate === dStr ? 0 : missed + 1;
+        }
+        cursor.setDate(cursor.getDate() + 1);
+      }
+      appState.lastEvaluatedDate = TODAY;
+      appState.missedTrainingDays = missed;
+      if (missed >= 2) applyPenalty(missed);
+      else saveState();
+    }
+
+    // ================= ENTRENAR / 240+ EJERCICIOS =================
+    function getExercisesForGroup(groupId) {
+      const g = MUSCLE_GROUPS.find(x => x.id === groupId);
+      if (!g) return [];
+      const custom = (appState.customExercises || []).filter(c => c.groupId === groupId).map(c => ({ name: c.name, xpType: c.xpType || g.xpType, isCustom: true }));
+      return [...custom, ...g.exercises.map(name => ({ name, xpType: g.xpType, isCustom: false }))];
+    }
+
+    function renderMuscleGroups() {
+      document.getElementById('muscle-group-selector').innerHTML = MUSCLE_GROUPS.map(g => {
+        const active = g.id === selectedGroupId;
+        return `<button type="button" onclick="selectGroup('${g.id}')" class="inline-flex items-center justify-center gap-1.5 px-3 py-3 rounded-2xl text-xs font-extrabold uppercase border transition-all ${active ? 'bg-gradient-vice text-white border-pink-400 shadow-lg' : 'bg-[#0f091f] text-slate-200 border-white/10 hover:border-cyan-400/50'}">${GROUP_ICONS[g.id] || ''}<span>${g.name}</span></button>`;
+      }).join('');
+      const cg = MUSCLE_GROUPS.find(g => g.id === selectedGroupId);
+      if (cg) document.getElementById('exercise-search').placeholder = `Buscar en ${cg.name}...`;
+      renderExercises();
+    }
+
+    function selectGroup(id) {
+      playSound('click');
+      selectedGroupId = id;
+      document.getElementById('exercise-search').value = '';
+      renderMuscleGroups();
+    }
+
+    function pickRandomExercise() {
+      const list = getExercisesForGroup(selectedGroupId);
+      if (!list.length) return;
+      playSound('save');
+      openLogModal(selectedGroupId, Math.floor(Math.random() * list.length));
+    }
+
+    function renderExercises() {
+      const g = MUSCLE_GROUPS.find(x => x.id === selectedGroupId);
+      if (!g) return;
+      const list = getExercisesForGroup(g.id);
+      const q = (document.getElementById('exercise-search').value || '').trim().toLowerCase();
+      const filtered = list.map((item, idx) => ({ ...item, idx })).filter(x => x.name.toLowerCase().includes(q));
+      document.getElementById('selected-group-title').textContent = `${g.name} (${filtered.length} de ${list.length})`;
+      const grid = document.getElementById('exercises-grid');
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="col-span-full vice-card rounded-2xl p-6 text-center space-y-3"><p class="text-sm text-slate-300">No se encontró "${q}" en ${g.name}.</p><button type="button" onclick="openCustomExerciseModal('${g.id}')" class="bg-gradient-gold text-slate-950 font-black uppercase text-xs px-4 py-2.5 rounded-xl">+ Agregar ejercicio en ${g.name}</button></div>`;
+        return;
+      }
+      grid.innerHTML = filtered.map(({ name, xpType, isCustom, idx }) => {
+        const key = `${g.id}:${name}`;
+        const done = appState.todayExercises.find(e => e.key === key);
+        const pr = appState.prs[key];
+        const prTxt = pr ? (xpType === 'cardio' ? `PR: ${pr.bestVolume} pts` : `PR: ${pr.maxWeight} kg`) : 'Sin PR';
+        return `
+          <div class="vice-card rounded-2xl p-4 flex flex-col justify-between gap-3 border ${done ? 'border-cyan-400/60 bg-cyan-950/20' : 'border-white/10'}">
+            <div class="flex items-start justify-between gap-2">
+              <div class="min-w-0">
+                <h4 class="font-bold text-white text-base leading-snug">${name}</h4>
+                <div class="flex flex-wrap items-center gap-1.5 mt-1.5">
+                  <span class="text-[10px] font-bold ${xpType === 'cardio' ? 'text-cyan-300' : 'text-pink-300'}">${xpType === 'cardio' ? 'Cardio' : 'Fuerza'}</span>
+                  ${isCustom ? '<span class="text-[9px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-purple-500/20 text-purple-200">Propio</span>' : ''}
+                  <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-400/15 text-amber-300">${prTxt}</span>
+                </div>
+              </div>
+              ${done ? '<span class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-cyan-400/20 text-cyan-300 shrink-0">Hecho</span>' : ''}
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs text-slate-400 truncate">${done ? done.setsSummary : 'Toca para registrar'}</span>
+              <button type="button" onclick="openLogModal('${g.id}', ${idx})" class="px-4 py-2 rounded-xl text-xs font-extrabold uppercase shrink-0 ${done ? 'bg-cyan-500/20 text-cyan-300' : 'bg-gradient-vice text-white'}">${done ? 'Editar' : 'Registrar'}</button>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    function openCustomExerciseModal(defGroup) {
+      playSound('click');
+      document.getElementById('ce-group').value = defGroup || selectedGroupId || 'pecho';
+      document.getElementById('ce-name').value = '';
+      syncCustomExerciseStat();
+      openModal('custom-exercise-modal');
+    }
+
+    function syncCustomExerciseStat() {
+      document.getElementById('ce-stat').value = document.getElementById('ce-group').value === 'cardio' ? 'cardio' : 'strength';
+    }
+
+    function saveCustomExercise(e) {
+      e.preventDefault();
+      const groupId = document.getElementById('ce-group').value;
+      const name = document.getElementById('ce-name').value.trim();
+      const xpType = document.getElementById('ce-stat').value === 'cardio' ? 'cardio' : 'strength';
+      if (!name) return;
+      if (!getExercisesForGroup(groupId).some(x => x.name.toLowerCase() === name.toLowerCase())) {
+        appState.customExercises.push({ id: 'ce_' + Date.now(), groupId, name, xpType });
+        saveState();
+      }
+      selectedGroupId = groupId;
+      closeModal('custom-exercise-modal');
+      playSound('save');
+      renderMuscleGroups();
+      const list = getExercisesForGroup(groupId);
+      const idx = list.findIndex(x => x.name.toLowerCase() === name.toLowerCase());
+      if (idx !== -1) openLogModal(groupId, idx);
+    }
+
+    // ================= REGISTRO DE SERIES =================
+    function openLogModal(groupId, idx) {
+      const g = MUSCLE_GROUPS.find(x => x.id === groupId);
+      const list = getExercisesForGroup(groupId);
+      if (!g || !list[idx]) return;
+      const item = list[idx];
+      const key = `${groupId}:${item.name}`;
+      currentLogContext = { groupId, groupName: g.name, name: item.name, xpType: item.xpType, key };
+      const existing = appState.todayExercises.find(e => e.key === key);
+      currentLogSets = existing && existing.sets ? existing.sets.map(s => ({ ...s })) : (item.xpType === 'cardio' ? [{ weight: 15, reps: 1 }] : [{ weight: 20, reps: 10 }, { weight: 20, reps: 10 }, { weight: 20, reps: 10 }]);
+      document.getElementById('log-group-badge').textContent = g.name;
+      document.getElementById('log-exercise-title').textContent = item.name;
+      const pr = appState.prs[key];
+      document.getElementById('log-pr-info').textContent = pr ? (item.xpType === 'cardio' ? `PR: ${pr.bestVolume} pts` : `PR: ${pr.maxWeight} kg máx`) : 'Sin PR previo';
+      renderLogSets();
+      openModal('log-exercise-modal');
+    }
+
+    function addSetRow() {
+      const last = currentLogSets[currentLogSets.length - 1] || { weight: 20, reps: 10 };
+      currentLogSets.push({ weight: last.weight, reps: last.reps });
+      renderLogSets();
+    }
+    function removeSetRow(i) {
+      if (currentLogSets.length <= 1) return;
+      currentLogSets.splice(i, 1);
+      renderLogSets();
+    }
+    function updateSetField(i, f, val) {
+      const n = parseFloat(val);
+      currentLogSets[i][f] = isNaN(n) || n < 0 ? 0 : n;
+      updateLogPreview();
+    }
+    function renderLogSets() {
+      const isC = currentLogContext && currentLogContext.xpType === 'cardio';
+      document.getElementById('log-sets-container').innerHTML = currentLogSets.map((s, i) => `
+        <div class="bg-[#06030d]/90 border border-white/10 rounded-2xl p-3 flex items-center gap-2.5">
+          <span class="w-7 h-7 rounded-lg bg-pink-500/20 text-pink-300 font-display italic font-black flex items-center justify-center shrink-0">${i+1}</span>
+          <div class="flex-1"><label class="block text-[10px] font-bold uppercase text-slate-400">${isC ? 'Minutos' : 'Peso (kg)'}</label><input type="number" min="0" step="0.5" value="${s.weight}" oninput="updateSetField(${i},'weight',this.value)" class="w-full bg-[#0f091f] border border-white/15 rounded-lg px-2.5 py-1.5 text-sm font-bold text-white" /></div>
+          <div class="flex-1"><label class="block text-[10px] font-bold uppercase text-slate-400">${isC ? 'Nivel' : 'Reps'}</label><input type="number" min="0" step="1" value="${s.reps}" oninput="updateSetField(${i},'reps',this.value)" class="w-full bg-[#0f091f] border border-white/15 rounded-lg px-2.5 py-1.5 text-sm font-bold text-white" /></div>
+          <button type="button" onclick="removeSetRow(${i})" class="p-2 text-slate-400 hover:text-pink-400" aria-label="Eliminar serie">${ICON_TRASH}</button>
+        </div>`).join('');
+      updateLogPreview();
+    }
+    function calcVolXP(sets, xpType) {
+      const vol = sets.reduce((sum, s) => sum + s.weight * s.reps, 0);
+      const maxW = sets.reduce((m, s) => Math.max(m, s.weight), 0);
+      const xp = xpType === 'cardio' ? Math.min(90, Math.max(20, Math.round(vol * 1.5))) : Math.min(110, Math.max(20, Math.round(15 + vol / 60)));
+      return { vol: Math.round(vol), maxW, xp };
+    }
+    function updateLogPreview() {
+      if (!currentLogContext) return;
+      const { vol, xp } = calcVolXP(currentLogSets, currentLogContext.xpType);
+      document.getElementById('log-volume-preview').textContent = currentLogContext.xpType === 'cardio' ? `${vol} pts` : `${vol} kg`;
+      document.getElementById('log-xp-preview').textContent = `+${xp} XP`;
+    }
+
+    function launchConfetti() {
+      const canvas = document.getElementById('confetti-canvas');
+      if (!canvas) return;
+      const rect = canvas.parentElement.getBoundingClientRect();
+      canvas.width = rect.width || 400;
+      canvas.height = rect.height || 360;
+      const ctx = canvas.getContext('2d');
+      const colors = ['#ff2a85', '#00f0ff', '#ffd166', '#ff9e00', '#9d4edd'];
+      const pieces = Array.from({ length: 40 }, () => ({
+        x: Math.random() * canvas.width,
+        y: -10 - Math.random() * 60,
+        w: 5 + Math.random() * 5,
+        h: 9 + Math.random() * 6,
+        vy: 2 + Math.random() * 3.5,
+        vx: (Math.random() - 0.5) * 1.8,
+        rot: Math.random() * Math.PI,
+        color: colors[Math.floor(Math.random() * colors.length)]
+      }));
+      let frames = 0;
+      function tick() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pieces.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rot += 0.09;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        });
+        frames++;
+        if (frames < 110) requestAnimationFrame(tick);
+        else ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      tick();
+    }
+
+    function saveLoggedExercise() {
+      if (!currentLogContext) return;
+      const { groupId, groupName, name, xpType, key } = currentLogContext;
+      const { vol, maxW, xp } = calcVolXP(currentLogSets, xpType);
+      const time = new Date().toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' });
+      const setsSummary = xpType === 'cardio' ? `${currentLogSets.length} bloque(s) • ${vol} pts` : `${currentLogSets.length} series • ${vol} kg (máx ${maxW} kg)`;
+
+      const prevPR = appState.prs[key];
+      let isPR = false;
+      if (!prevPR || (xpType === 'cardio' ? vol > prevPR.bestVolume : (maxW > prevPR.maxWeight || vol > prevPR.bestVolume))) {
+        isPR = Boolean(prevPR);
+        appState.prs[key] = { maxWeight: prevPR ? Math.max(prevPR.maxWeight, maxW) : maxW, bestVolume: prevPR ? Math.max(prevPR.bestVolume, vol) : vol, xpType, name };
+      }
+
+      const entry = { key, groupId, groupName, name, sets: currentLogSets.map(s => ({ ...s })), volume: vol, setsSummary, xpEarned: xp, isPR, time };
+      const idx = appState.todayExercises.findIndex(e => e.key === key);
+      playSound('save');
+      if (idx === -1) {
+        appState.todayExercises.push(entry);
+        appState.totalExercisesAllTime++;
+        addXP(xpType === 'cardio' ? 'cardio' : 'strength', xp);
+        addXP('focus', 10);
+        if (isPR) spawnHUD(`NUEVO PR en ${name}`, 'border-amber-400 text-amber-300');
+      } else {
+        appState.todayExercises[idx] = entry;
+      }
+
+      const minEx = getMinExercises();
+      if (appState.todayExercises.length >= minEx && appState.lastMissionPassedDate !== TODAY) {
+        appState.lastMissionPassedDate = TODAY;
+        appState.lastTrainedDate = TODAY;
+        appState.missedTrainingDays = 0;
+        appState.streak++;
+        document.getElementById('mp-min-count').textContent = `${minEx} ejercicios distintos`;
+        document.getElementById('mp-volume').textContent = `${appState.todayExercises.reduce((s, e) => s + (e.volume || 0), 0)} kg/pts`;
+        addXP('strength', 40);
+        addXP('cardio', 25);
+        addXP('focus', 35);
+        playSound('mission');
+        openModal('mission-passed-modal');
+        setTimeout(launchConfetti, 80);
+      }
+
+      saveState();
+      closeModal('log-exercise-modal');
+      renderAll();
+    }
+
+    // ================= MISIONES & TEMPORIZADOR =================
+    function isMissionComplete(id) {
+      if (id === 'm_daily') return appState.todayExercises.length >= getMinExercises();
+      if (id === 'm_upper') return appState.todayExercises.some(e => e.groupId === 'pecho' || e.groupId === 'espalda');
+      if (id === 'm_cardio') return appState.todayExercises.some(e => e.groupId === 'cardio');
+      if (id === 'm_timer') return appState.todayTimerDone;
+      return false;
+    }
+
+    function renderMissions() {
+      const minEx = getMinExercises();
+      document.getElementById('missions-list').innerHTML = MISSIONS_DEF.map(m => {
+        const title = m.id === 'm_daily' ? `Completa ${minEx} ejercicios hoy` : m.title;
+        const done = isMissionComplete(m.id);
+        const claimed = appState.claimedMissions.includes(m.id);
+        const tags = Object.entries(m.rewards).map(([k, v]) => `<span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-white/10 text-amber-300">+${v} XP ${k === 'strength' ? 'Fuerza' : k === 'cardio' ? 'Cardio' : 'Concentr.'}</span>`).join(' ');
+        return `
+          <div class="vice-card rounded-3xl p-5 flex flex-col justify-between gap-4 border ${claimed ? 'border-emerald-400/40 opacity-85' : done ? 'vice-card-gold' : 'border-white/10'}">
+            <div>
+              <div class="flex justify-between mb-2"><span class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-white/10">${m.type}</span><span class="text-xs font-bold ${claimed ? 'text-emerald-300' : done ? 'text-amber-300' : 'text-slate-400'}">${claimed ? 'Reclamada' : done ? 'Lista' : 'Pendiente'}</span></div>
+              <h3 class="font-display italic font-black text-2xl uppercase text-white">${title}</h3>
+              <p class="text-xs text-slate-300 mt-1">${m.desc}</p>
+              <div class="flex flex-wrap gap-1.5 mt-3">${tags}</div>
+            </div>
+            <button type="button" onclick="claimMission('${m.id}')" ${(!done || claimed) ? 'disabled' : ''} class="w-full py-2.5 rounded-xl text-xs font-extrabold uppercase ${claimed ? 'bg-emerald-500/20 text-emerald-300' : done ? 'bg-gradient-gold text-slate-950' : 'bg-white/5 text-slate-500'}">${claimed ? 'Reclamada' : done ? 'Reclamar Recompensa' : 'Pendiente'}</button>
+          </div>`;
+      }).join('');
+    }
+
+    function claimMission(id) {
+      if (appState.claimedMissions.includes(id) || !isMissionComplete(id)) return;
+      const m = MISSIONS_DEF.find(x => x.id === id);
+      if (!m) return;
+      playSound('mission');
+      appState.claimedMissions.push(id);
+      Object.entries(m.rewards).forEach(([k, v]) => addXP(k, v));
+      saveState();
+      renderAll();
+    }
+
+    function updateTimerUI() {
+      const m = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
+      const s = String(timerSeconds % 60).padStart(2, '0');
+      document.getElementById('timer-display').textContent = `${m}:${s}`;
+      const bar = document.getElementById('timer-progress-bar');
+      if (bar) bar.style.width = `${Math.max(0, Math.min(100, (timerSeconds / Math.max(1, timerInitial)) * 100))}%`;
+    }
+    function setTimerPreset(sec) {
+      playSound('click');
+      clearInterval(timerInterval);
+      timerRunning = false;
+      timerSeconds = sec;
+      timerInitial = sec;
+      document.getElementById('timer-card').classList.remove('timer-alert');
+      document.getElementById('timer-status').textContent = 'Listo para empezar';
+      document.getElementById('timer-start-btn').textContent = 'Iniciar';
+      updateTimerUI();
+    }
+    function applyCustomTimer() {
+      const v = parseInt(document.getElementById('timer-custom-sec').value, 10);
+      if (v >= 5 && v <= 900) setTimerPreset(v);
+    }
+    function toggleTimer() {
+      playSound('click');
+      const btn = document.getElementById('timer-start-btn');
+      if (timerRunning) {
+        clearInterval(timerInterval);
+        timerRunning = false;
+        btn.textContent = 'Seguir';
+        document.getElementById('timer-status').textContent = 'Pausado';
+        return;
+      }
+      if (timerSeconds <= 0) timerSeconds = timerInitial;
+      timerRunning = true;
+      btn.textContent = 'Pausar';
+      document.getElementById('timer-card').classList.remove('timer-alert');
+      document.getElementById('timer-status').textContent = 'Descansando...';
+      timerInterval = setInterval(() => {
+        timerSeconds--;
+        updateTimerUI();
+        if (timerSeconds <= 0) {
+          clearInterval(timerInterval);
+          timerRunning = false;
+          btn.textContent = 'Iniciar';
+          document.getElementById('timer-card').classList.add('timer-alert');
+          document.getElementById('timer-status').textContent = 'Tiempo cumplido • +10 XP Concentración';
+          appState.todayTimerDone = true;
+          playSound('timer');
+          addXP('focus', 10);
+          saveState();
+          renderAll();
+        }
+      }, 1000);
+    }
+    function resetTimer() { setTimerPreset(timerInitial); }
+
+    // ================= COMIDAS & ANALIZADOR IA CLIENTE =================
+    function analyzeMealWithAI() {
+      const desc = (document.getElementById('custom-meal-desc').value || '').trim();
+      if (!desc) { spawnHUD('Escribe qué comiste primero', 'border-amber-400 text-amber-300'); return; }
+      const t = desc.toLowerCase();
+      const m = t.match(/(\d+(?:[.,]\d+)?)/);
+      let qty = 1;
+      if (m) {
+        const val = parseFloat(m[1].replace(',', '.'));
+        if (val >= 0.5 && val <= 10) qty = Math.min(4, val);
+      }
+      let kcal = 0, p = 0, c = 0, f = 0;
+      const rules = [
+        { k: ['arepa'], kcal: 190, p: 5, c: 28, f: 6 },
+        { k: ['huevo', 'huevos'], kcal: 85, p: 7, c: 1, f: 6 },
+        { k: ['pollo', 'pechuga'], kcal: 220, p: 36, c: 0, f: 7 },
+        { k: ['carne', 'res', 'lomo'], kcal: 250, p: 32, c: 0, f: 13 },
+        { k: ['arroz'], kcal: 185, p: 4, c: 40, f: 1 },
+        { k: ['papa', 'papas'], kcal: 145, p: 3, c: 33, f: 0.4 },
+        { k: ['pan', 'tostada', 'sandwich', 'sándwich'], kcal: 130, p: 5, c: 23, f: 2 },
+        { k: ['pasta', 'espagueti'], kcal: 220, p: 8, c: 43, f: 1.5 },
+        { k: ['frijol', 'fríjol', 'lenteja'], kcal: 165, p: 11, c: 28, f: 1 },
+        { k: ['queso', 'cuajada'], kcal: 95, p: 6, c: 1, f: 7 },
+        { k: ['aguacate'], kcal: 110, p: 1.5, c: 5, f: 10 },
+        { k: ['banano', 'plátano', 'platano', 'manzana'], kcal: 105, p: 1.5, c: 26, f: 0.4 },
+        { k: ['avena', 'granola'], kcal: 160, p: 6, c: 27, f: 3.5 },
+        { k: ['yogur', 'yogurt'], kcal: 120, p: 10, c: 12, f: 3 },
+        { k: ['leche', 'café con leche', 'cafe con leche'], kcal: 110, p: 6, c: 10, f: 4.5 },
+        { k: ['atún', 'atun', 'pescado', 'salmón', 'salmon'], kcal: 190, p: 30, c: 0, f: 7 },
+        { k: ['ensalada', 'verdura', 'brócoli'], kcal: 65, p: 2.5, c: 10, f: 2 },
+        { k: ['hamburguesa', 'pizza', 'empanada'], kcal: 340, p: 14, c: 34, f: 16 }
+      ];
+      let matched = [];
+      rules.forEach(r => {
+        if (r.k.some(w => t.includes(w))) {
+          matched.push(r.k[0]);
+          kcal += r.kcal * qty; p += r.p * qty; c += r.c * qty; f += r.f * qty;
+        }
+      });
+      if (kcal === 0) { kcal = 320 * qty; p = 18 * qty; c = 35 * qty; f = 11 * qty; }
+      currentMealDraft = { kcal: Math.round(kcal), p: Math.round(p), c: Math.round(c), f: Math.round(f) };
+      document.getElementById('draft-meal-kcal').value = currentMealDraft.kcal;
+      document.getElementById('draft-meal-p').value = currentMealDraft.p;
+      document.getElementById('draft-meal-c').value = currentMealDraft.c;
+      document.getElementById('draft-meal-f').value = currentMealDraft.f;
+      document.getElementById('draft-meal-note').textContent = matched.length ? `Detectado: ${matched.join(', ')} (factor ×${qty}). Puedes ajustar los valores.` : 'Estimación estándar aproximada. Puedes ajustar los valores.';
+      document.getElementById('ai-meal-draft-box').classList.remove('hidden');
+      playSound('save');
+    }
+
+    function saveCustomMeal() {
+      const desc = (document.getElementById('custom-meal-desc').value || '').trim();
+      const slot = document.getElementById('custom-meal-slot').value;
+      if (!desc) return;
+      appState.customMealsToday.push({
+        id: 'cm_' + Date.now(),
+        slot,
+        name: desc,
+        kcal: Math.max(0, parseInt(document.getElementById('draft-meal-kcal').value, 10) || 0),
+        p: Math.max(0, parseInt(document.getElementById('draft-meal-p').value, 10) || 0),
+        c: Math.max(0, parseInt(document.getElementById('draft-meal-c').value, 10) || 0),
+        f: Math.max(0, parseInt(document.getElementById('draft-meal-f').value, 10) || 0)
+      });
+      addXP('focus', 10);
+      saveState();
+      document.getElementById('custom-meal-desc').value = '';
+      document.getElementById('ai-meal-draft-box').classList.add('hidden');
+      playSound('save');
+      renderMeals();
+      renderStats();
+    }
+
+    function deleteCustomMeal(id) {
+      appState.customMealsToday = appState.customMealsToday.filter(m => m.id !== id);
+      saveState();
+      renderMeals();
+    }
+
+    function setMealCategory(cat) { playSound('click'); selectedMealCategory = cat; renderMeals(); }
+    function shuffleMealSuggestions() { playSound('save'); mealShuffleSeed++; renderMeals(); }
+
+    function renderMeals() {
+      const goal = appState.body.goal || 'maintain';
+      document.getElementById('meals-goal-badge').textContent = `Plan: ${goal === 'cut' ? 'Definición' : goal === 'bulk' ? 'Volumen' : 'Mantenimiento'}`;
+      document.getElementById('meal-category-filters').innerHTML = ['Todos', 'Desayuno', 'Almuerzo', 'Cena', 'Snack'].map(cat =>
+        `<button type="button" onclick="setMealCategory('${cat}')" class="px-3.5 py-2 rounded-xl text-xs font-extrabold uppercase border ${cat === selectedMealCategory ? 'bg-gradient-vice text-white border-pink-400' : 'bg-[#0f091f] text-slate-300 border-white/10'}">${cat}</button>`
+      ).join('');
+
+      const allMeals = MEAL_PLANS[goal] || MEAL_PLANS.maintain;
+      let k = 0, p = 0, c = 0, f = 0;
+      allMeals.forEach(m => { if (appState.todayMealsDone.includes(m.id)) { k += m.kcal; p += m.p; c += m.c; f += m.f; } });
+      appState.customMealsToday.forEach(cm => { k += cm.kcal; p += cm.p; c += cm.c; f += cm.f; });
+      document.getElementById('meals-kcal-today').textContent = k;
+      document.getElementById('meals-prot-today').textContent = p;
+      document.getElementById('meals-carb-today').textContent = c;
+      document.getElementById('meals-fat-today').textContent = f;
+
+      document.getElementById('custom-meals-logged-list').innerHTML = appState.customMealsToday.length
+        ? appState.customMealsToday.map(cm => `<div class="bg-[#06030d]/90 border border-white/10 rounded-xl px-3 py-2 flex items-center justify-between gap-2"><div class="min-w-0"><p class="text-xs font-bold text-white truncate">${cm.slot}: ${cm.name}</p><p class="text-[10px] text-amber-300">${cm.kcal} kcal • P:${cm.p}g C:${cm.c}g G:${cm.f}g</p></div><button type="button" onclick="deleteCustomMeal('${cm.id}')" class="text-pink-400 p-1" aria-label="Eliminar comida">${ICON_TRASH}</button></div>`).join('')
+        : '<p class="text-xs text-slate-400">Sin comidas personalizadas hoy.</p>';
+
+      let visible = selectedMealCategory === 'Todos' ? allMeals.slice() : allMeals.filter(m => m.slot === selectedMealCategory);
+      if (mealShuffleSeed > 0 && visible.length > 1) {
+        const s = mealShuffleSeed % visible.length;
+        visible = [...visible.slice(s), ...visible.slice(0, s)];
+      }
+      document.getElementById('meals-list').innerHTML = visible.map(m => {
+        const done = appState.todayMealsDone.includes(m.id);
+        return `
+          <div class="vice-card rounded-3xl p-5 flex flex-col justify-between gap-4 border ${done ? 'border-emerald-400/50 bg-emerald-950/20' : 'border-white/10'}">
+            <div>
+              <div class="flex justify-between mb-1"><span class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-pink-500/20 text-pink-300">${m.slot}</span><span class="text-xs font-bold text-amber-300">${m.kcal} kcal</span></div>
+              <h3 class="font-display italic font-black text-2xl uppercase text-white leading-tight">${m.name}</h3>
+              <p class="text-xs text-slate-300 mt-1">${m.items}</p>
+              <div class="flex gap-1.5 mt-3 text-[11px] font-bold">
+                <span class="text-pink-300 bg-pink-500/15 px-2 py-0.5 rounded-full">P:${m.p}g</span>
+                <span class="text-cyan-300 bg-cyan-500/15 px-2 py-0.5 rounded-full">C:${m.c}g</span>
+                <span class="text-orange-300 bg-orange-500/15 px-2 py-0.5 rounded-full">G:${m.f}g</span>
+              </div>
+            </div>
+            <button type="button" onclick="toggleMealDone('${m.id}')" class="w-full py-2.5 rounded-2xl text-xs font-extrabold uppercase ${done ? 'bg-emerald-500/20 text-emerald-300' : 'bg-gradient-gold text-slate-950'}">${done ? 'Completada' : 'Marcar (+10 XP)'}</button>
+          </div>`;
+      }).join('');
+    }
+
+    function toggleMealDone(id) {
+      const idx = appState.todayMealsDone.indexOf(id);
+      if (idx === -1) { appState.todayMealsDone.push(id); addXP('focus', 10); playSound('save'); }
+      else { appState.todayMealsDone.splice(idx, 1); playSound('click'); }
+      saveState();
+      renderMeals();
+      renderStats();
+    }
+
+    // ================= PERFIL / AVATAR / OBJETIVOS / CUERPO =================
+    function getAvatarHTML() {
+      if (appState.avatarType === 'photo' && appState.avatarPhoto) {
+        return `<img src="${appState.avatarPhoto}" alt="Avatar" class="w-full h-full object-cover" />`;
+      }
+      const p = AVATAR_PRESETS.find(x => x.id === appState.avatarPreset) || AVATAR_PRESETS[0];
+      return p.svg;
+    }
+    function getAvatarBg() {
+      if (appState.avatarType === 'photo' && appState.avatarPhoto) return '#06030d';
+      return (AVATAR_PRESETS.find(x => x.id === appState.avatarPreset) || AVATAR_PRESETS[0]).bg;
+    }
+    function selectPresetAvatar(id) {
+      appState.avatarType = 'preset';
+      appState.avatarPreset = id;
+      saveState();
+      renderIdentity();
+      playSound('click');
+    }
+    function handleAvatarUpload(ev) {
+      const file = ev.target.files && ev.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        const img = new Image();
+        img.onload = () => {
+          const max = 200;
+          const canvas = document.createElement('canvas');
+          const sc = Math.min(max / img.width, max / img.height, 1);
+          canvas.width = Math.round(img.width * sc);
+          canvas.height = Math.round(img.height * sc);
+          canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+          appState.avatarType = 'photo';
+          appState.avatarPhoto = canvas.toDataURL('image/jpeg', 0.8);
+          saveState();
+          renderIdentity();
+          playSound('save');
+          spawnHUD('Foto actualizada', 'border-pink-500 text-pink-300');
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function renderIdentity() {
+      const n = appState.name || 'Jugador';
+      document.getElementById('header-player-name').textContent = n;
+      document.getElementById('hero-player-name').textContent = n;
+      document.getElementById('profile-player-name').textContent = n;
+      document.getElementById('profile-account-email').textContent = appState.accountEmail ? `Google: ${appState.accountEmail}` : 'Modo Local';
+      const ha = document.getElementById('header-avatar');
+      const pa = document.getElementById('profile-avatar');
+      ha.innerHTML = getAvatarHTML(); ha.style.background = getAvatarBg();
+      pa.innerHTML = getAvatarHTML(); pa.style.background = getAvatarBg();
+      document.getElementById('avatar-presets-grid').innerHTML = AVATAR_PRESETS.map(p => {
+        const active = appState.avatarType === 'preset' && appState.avatarPreset === p.id;
+        return `<button type="button" onclick="selectPresetAvatar('${p.id}')" style="background:${p.bg}" class="aspect-square rounded-xl flex items-center justify-center border-2 ${active ? 'border-white scale-105' : 'border-transparent opacity-80'}">${p.svg}</button>`;
+      }).join('');
+    }
+
+    function addCustomGoal(e) {
+      e.preventDefault();
+      const stat = document.getElementById('goal-stat').value;
+      const target = Math.max(2, parseInt(document.getElementById('goal-target').value, 10) || 10);
+      const reward = document.getElementById('goal-reward').value.trim();
+      if (!reward) return;
+      appState.customGoals.push({ id: 'g_' + Date.now(), stat, target, reward, claimed: false });
+      document.getElementById('goal-reward').value = '';
+      saveState();
+      renderCustomGoals();
+      playSound('save');
+    }
+    function claimCustomGoal(id) {
+      const g = appState.customGoals.find(x => x.id === id);
+      if (!g || g.claimed || getStatLevel(g.stat) < g.target) return;
+      g.claimed = true;
+      saveState();
+      renderCustomGoals();
+      playSound('levelup');
+      spawnHUD(`RECOMPENSA: ${g.reward}`, 'border-amber-400 text-amber-300');
+    }
+    function deleteCustomGoal(id) {
+      appState.customGoals = appState.customGoals.filter(x => x.id !== id);
+      saveState();
+      renderCustomGoals();
+    }
+    function renderCustomGoals() {
+      const labels = { strength: 'Fuerza', cardio: 'Cardio', focus: 'Concentración', player: 'Nivel General' };
+      document.getElementById('custom-goals-list').innerHTML = appState.customGoals.length
+        ? appState.customGoals.map(g => {
+            const cur = getStatLevel(g.stat);
+            const pct = Math.min(100, Math.round((cur / g.target) * 100));
+            const reached = cur >= g.target;
+            return `<div class="bg-[#06030d]/85 border ${g.claimed ? 'border-emerald-400/40' : reached ? 'border-amber-400/60' : 'border-white/10'} rounded-2xl p-4 space-y-2"><div class="flex justify-between items-start gap-2"><div><span class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-pink-500/20 text-pink-300">${labels[g.stat]} NVL ${g.target}</span> <span class="text-xs text-slate-300">${cur}/${g.target}</span><p class="text-sm font-bold text-amber-300 mt-1">Premio: ${g.reward}</p></div><button type="button" onclick="deleteCustomGoal('${g.id}')" class="text-slate-500 hover:text-pink-400" aria-label="Eliminar objetivo">${ICON_TRASH}</button></div><div class="w-full h-2.5 bg-[#0f091f] rounded-full overflow-hidden"><div class="h-full ${reached ? 'bg-gradient-gold' : 'bg-gradient-vice'}" style="width:${pct}%"></div></div>${reached && !g.claimed ? `<button type="button" onclick="claimCustomGoal('${g.id}')" class="px-3 py-1 rounded-lg bg-gradient-gold text-slate-950 text-[11px] font-black uppercase">Reclamar recompensa</button>` : `<span class="text-[11px] font-bold text-slate-400">${g.claimed ? 'Reclamada' : pct + '% completado'}</span>`}</div>`;
+          }).join('')
+        : '<p class="text-xs text-slate-400 text-center">Sin objetivos aún.</p>';
+    }
+
+    function loadBodyInputs() {
+      const b = appState.body;
+      document.getElementById('body-weight').value = b.weight;
+      document.getElementById('body-height').value = b.height;
+      document.getElementById('body-age').value = b.age;
+      document.getElementById('body-sex').value = b.sex;
+      document.getElementById('body-activity').value = b.activity;
+      document.getElementById('body-goal').value = b.goal;
+    }
+    function saveAndRenderBody() {
+      appState.body = {
+        weight: parseFloat(document.getElementById('body-weight').value) || 72,
+        height: parseFloat(document.getElementById('body-height').value) || 175,
+        age: parseInt(document.getElementById('body-age').value, 10) || 24,
+        sex: document.getElementById('body-sex').value || 'male',
+        activity: document.getElementById('body-activity').value || '1.55',
+        goal: document.getElementById('body-goal').value || 'maintain'
+      };
+      saveState();
+      renderBodyAnalysis();
+      renderMeals();
+    }
+    function renderBodyAnalysis() {
+      const b = appState.body;
+      const bmi = b.weight / Math.pow(b.height / 100, 2);
+      document.getElementById('res-bmi').textContent = bmi.toFixed(1);
+      let lbl = 'Normal', pct = 50;
+      if (bmi < 18.5) { lbl = 'Bajo peso'; pct = Math.max(5, (bmi / 18.5) * 25); }
+      else if (bmi < 25) { lbl = 'Peso normal'; pct = 25 + ((bmi - 18.5) / 6.5) * 25; }
+      else if (bmi < 30) { lbl = 'Sobrepeso'; pct = 50 + ((bmi - 25) / 5) * 25; }
+      else { lbl = 'Obesidad'; pct = Math.min(95, 75 + ((bmi - 30) / 10) * 20); }
+      document.getElementById('res-bmi-label').textContent = lbl;
+      document.getElementById('bmi-marker').style.left = pct + '%';
+
+      const bmr = b.sex === 'male' ? 10 * b.weight + 6.25 * b.height - 5 * b.age + 5 : 10 * b.weight + 6.25 * b.height - 5 * b.age - 161;
+      document.getElementById('res-bmr').textContent = Math.round(bmr);
+      const tdeeBase = bmr * parseFloat(b.activity);
+      const target = Math.max(1200, Math.round(b.goal === 'cut' ? tdeeBase - 400 : b.goal === 'bulk' ? tdeeBase + 350 : tdeeBase));
+      document.getElementById('res-tdee').textContent = target;
+      document.getElementById('res-goal-label').textContent = b.goal === 'cut' ? 'Definición' : b.goal === 'bulk' ? 'Volumen' : 'Mantenimiento';
+      document.getElementById('res-water').textContent = (b.weight * 0.035).toFixed(1);
+
+      const pG = Math.round(b.weight * (b.goal === 'cut' ? 2.0 : 1.8));
+      const fG = Math.round((target * 0.25) / 9);
+      const cG = Math.max(0, Math.round((target - pG * 4 - fG * 9) / 4));
+      document.getElementById('macro-p').textContent = pG;
+      document.getElementById('macro-c').textContent = cG;
+      document.getElementById('macro-f').textContent = fG;
+    }
+
+    function renderStats() {
+      const pLvl = getPlayerLevel();
+      document.getElementById('player-level').textContent = pLvl;
+      document.getElementById('header-player-lvl').textContent = pLvl;
+      document.getElementById('stat-streak').textContent = appState.streak;
+
+      const totalCat = MUSCLE_GROUPS.reduce((s, g) => s + getExercisesForGroup(g.id).length, 0);
+      document.getElementById('train-catalog-count').textContent = `${totalCat} ejercicios`;
+
+      ['strength', 'cardio', 'focus'].forEach(k => {
+        const s = appState.stats[k];
+        const need = getXpNeeded(s.level);
+        document.getElementById(`lvl-${k}`).textContent = s.level;
+        document.getElementById(`xp-text-${k}`).textContent = `${s.xp} / ${need} XP`;
+        document.getElementById(`bar-${k}`).style.width = Math.min(100, Math.round((s.xp / need) * 100)) + '%';
+      });
+
+      const minEx = getMinExercises();
+      const done = appState.todayExercises.length;
+      document.getElementById('hero-min-exercises').textContent = `${minEx} ejercicios diferentes`;
+      document.getElementById('train-min-label').textContent = `${minEx} distintos`;
+      document.getElementById('daily-progress-count').textContent = Math.min(done, minEx);
+      document.getElementById('daily-progress-target').textContent = minEx;
+      document.getElementById('train-daily-counter').textContent = `${Math.min(done, minEx)}/${minEx}`;
+      document.getElementById('daily-progress-label').textContent = done >= minEx ? 'Completado' : 'En progreso';
+      document.getElementById('today-total-badge').textContent = `${done} ejercicio${done === 1 ? '' : 's'}`;
+
+      document.getElementById('today-completed-list').innerHTML = done
+        ? appState.todayExercises.map(ex => `<div class="bg-[#06030d]/85 border border-white/10 rounded-2xl px-4 py-3 flex justify-between gap-2"><div class="min-w-0"><p class="text-[10px] font-bold uppercase text-pink-300">${ex.groupName} ${ex.isPR ? '• NUEVO PR' : ''}</p><h4 class="font-bold text-sm text-white truncate">${ex.name}</h4><p class="text-xs text-slate-400 truncate">${ex.setsSummary}</p></div><span class="text-xs font-bold text-amber-300 shrink-0">+${ex.xpEarned} XP</span></div>`).join('')
+        : '<p class="text-xs text-slate-400 py-4 text-center">Sin ejercicios hoy. Ve a Entrenar para empezar.</p>';
+
+      const prEntries = Object.entries(appState.prs).slice(-4).reverse();
+      document.getElementById('home-prs-list').innerHTML = prEntries.length
+        ? prEntries.map(([k, pr]) => `<div class="bg-[#06030d]/85 border border-white/10 rounded-xl px-3.5 py-2 flex justify-between gap-2"><span class="text-xs font-bold text-white truncate">${pr.name || k}</span><span class="text-xs font-extrabold text-amber-300 shrink-0">${pr.xpType === 'cardio' ? pr.bestVolume + ' pts' : pr.maxWeight + ' kg'}</span></div>`).join('')
+        : '<p class="text-xs text-slate-400 py-4 text-center">Aún no hay PRs registrados.</p>';
+    }
+
+    function renderProfile() {
+      document.getElementById('profile-lvl').textContent = getPlayerLevel();
+      document.getElementById('profile-total-ex').textContent = appState.totalExercisesAllTime;
+      document.getElementById('profile-streak').textContent = `${appState.streak}d`;
+      renderIdentity();
+      renderCustomGoals();
+      const entries = Object.entries(appState.prs);
+      document.getElementById('profile-prs-list').innerHTML = entries.length
+        ? entries.map(([k, pr]) => `<div class="bg-[#06030d]/85 border border-white/10 rounded-xl px-3 py-2 flex justify-between"><span class="text-xs font-bold text-white truncate">${pr.name || k}</span><span class="text-xs font-extrabold text-amber-300 shrink-0">${pr.xpType === 'cardio' ? pr.bestVolume + ' pts' : pr.maxWeight + ' kg'}</span></div>`).join('')
+        : '<p class="text-xs text-slate-400 col-span-full">Aún no tienes PRs guardados.</p>';
+    }
+
+    function exportData() {
+      const blob = new Blob([JSON.stringify(appState, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `vicefit-respaldo-${TODAY}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      spawnHUD('JSON descargado', 'border-cyan-400 text-cyan-300');
+    }
+
+    function importData(ev) {
+      const file = ev.target.files && ev.target.files[0];
+      if (!file) return;
+      const r = new FileReader();
+      r.onload = e => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          appState = { ...defaultState(), ...parsed };
+          saveState();
+          loadBodyInputs();
+          updateSoundBtn();
+          renderAll();
+          playSound('levelup');
+          spawnHUD('Datos importados', 'border-emerald-400 text-emerald-300');
+        } catch (err) {
+          spawnHUD('JSON inválido', 'border-pink-500 text-pink-300');
+        }
+      };
+      r.readAsText(file);
+    }
+
+    function confirmResetProgress() {
+      localStorage.removeItem(STORAGE_KEY);
+      appState = defaultState();
+      appState.authChosen = true;
+      soundEnabled = true;
+      saveState();
+      loadBodyInputs();
+      updateSoundBtn();
+      closeModal('reset-modal');
+      renderAll();
+      spawnHUD('Progreso reiniciado', 'border-pink-500 text-pink-300');
+    }
+
+    function renderAll() {
+      renderScheduleBanner();
+      renderScheduleControls();
+      renderStats();
+      renderMuscleGroups();
+      renderMissions();
+      renderMeals();
+      renderBodyAnalysis();
+      renderProfile();
+    }
+
+    window.handleProfileAuthAction = function () {
+      openModal('auth-modal');
+    };
+
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('current-date').textContent = new Date().toLocaleDateString('es-ES', { weekday: 'short', day: 'numeric', month: 'short' });
+      loadBodyInputs();
+      updateSoundBtn();
+      updateTimerUI();
+      evaluateMissedTrainingDays();
+      renderAll();
+
+      if (!appState.authChosen) openModal('auth-modal');
+      else if (!appState.onboarded) openOnboardingModal();
+    });
+  </script>
+
+  <!-- ================= FIREBASE AUTH (GOOGLE) & FIRESTORE SYNC ================= -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import {
+      getAuth,
+      GoogleAuthProvider,
+      signInWithPopup,
+      signInWithRedirect,
+      getRedirectResult,
+      signInWithCustomToken,
+      signOut,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import {
+      getFirestore,
+      doc,
+      getDoc,
+      setDoc
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+    let auth = null;
+    let db = null;
+    let currentUser = null;
+    let isCloudReady = false;
+    let saveDebounce = null;
+
+    function updateSyncBadge(text, isOk = true) {
+      const el = document.getElementById('cloud-sync-badge');
+      if (!el) return;
+      el.textContent = text;
+      el.className = `text-[10px] font-bold mt-1.5 uppercase tracking-wider ${isOk ? 'text-emerald-300' : 'text-amber-300'}`;
+    }
+
+    function updateAuthActionBtn() {
+      const btn = document.getElementById('profile-auth-action-btn');
+      if (!btn) return;
+      if (currentUser && !currentUser.isAnonymous) {
+        btn.textContent = 'Cerrar sesión';
+        btn.className = 'text-xs font-bold text-pink-300 bg-pink-500/10 border border-pink-500/30 px-3 py-1 rounded-lg';
+      } else {
+        btn.textContent = 'Conectar Google';
+        btn.className = 'text-xs font-bold text-white bg-white/10 border border-white/25 px-3 py-1 rounded-lg';
+      }
+    }
+
+    function getUserDocRef(uid) {
+      return doc(db, 'artifacts', appId, 'users', uid, 'vicefit', 'profile');
+    }
+
+    async function pushCloudState() {
+      if (!isCloudReady || !currentUser || !db) return;
+      try {
+        updateSyncBadge('Guardando en la nube...', true);
+        await setDoc(getUserDocRef(currentUser.uid), {
+          ...appState,
+          updatedAt: new Date().toISOString()
+        }, { merge: true });
+        updateSyncBadge('Sincronizado con tu cuenta', true);
+      } catch (err) {
+        updateSyncBadge('Guardado local (sin conexión nube)', false);
+      }
+    }
+
+    function scheduleCloudSave() {
+      if (!isCloudReady || !currentUser || !db) return;
+      clearTimeout(saveDebounce);
+      saveDebounce = setTimeout(pushCloudState, 450);
+    }
+
+    const originalSaveState = window.saveState;
+    window.saveState = function () {
+      if (typeof originalSaveState === 'function') originalSaveState();
+      scheduleCloudSave();
+    };
+
+    window.handleGoogleSignIn = async function () {
+      if (!auth) {
+        document.getElementById('gsim-name').value = appState.name && appState.name !== 'Jugador' ? appState.name : '';
+        document.getElementById('gsim-email').value = appState.accountEmail || '';
+        window.openModal('google-sim-modal');
+        return;
+      }
+      const statusEl = document.getElementById('auth-status-msg');
+      if (statusEl) {
+        statusEl.textContent = 'Abriendo inicio de sesión con Google...';
+        statusEl.classList.remove('hidden');
+      }
+      const provider = new GoogleAuthProvider();
+      provider.setCustomParameters({ prompt: 'select_account' });
+      try {
+        await signInWithPopup(auth, provider);
+      } catch (err) {
+        if (err && (err.code === 'auth/popup-blocked' || err.code === 'auth/cancelled-popup-request')) {
+          try {
+            await signInWithRedirect(auth, provider);
+          } catch (redirErr) {
+            if (statusEl) statusEl.textContent = 'No se pudo abrir Google. Usa modo invitado.';
+          }
+        } else {
+          if (statusEl) statusEl.textContent = 'No se pudo conectar con Google. Puedes entrar como Invitado.';
+        }
+      }
+    };
+
+    window.handleProfileAuthAction = async function () {
+      if (currentUser && !currentUser.isAnonymous && auth) {
+        try {
+          await signOut(auth);
+          spawnHUD('Sesión cerrada', 'border-cyan-400 text-cyan-300');
+          openModal('auth-modal');
+        } catch (e) {}
+      } else {
+        openModal('auth-modal');
+      }
+    };
+
+    async function loadFromCloud(user) {
+      if (!user || !db) return;
+      try {
+        const snap = await getDoc(getUserDocRef(user.uid));
+        if (snap.exists()) {
+          const remote = snap.data();
+          const def = defaultState();
+          appState = {
+            ...def,
+            ...remote,
+            schedule: { ...def.schedule, ...(remote.schedule || {}) },
+            stats: { ...def.stats, ...(remote.stats || {}) },
+            body: { ...def.body, ...(remote.body || {}) },
+            customGoals: Array.isArray(remote.customGoals) ? remote.customGoals : def.customGoals,
+            customMealsToday: Array.isArray(remote.customMealsToday) ? remote.customMealsToday : [],
+            customExercises: Array.isArray(remote.customExercises) ? remote.customExercises : [],
+            todayExercises: remote.todayDate === TODAY && Array.isArray(remote.todayExercises) ? remote.todayExercises : [],
+            claimedMissions: remote.todayDate === TODAY && Array.isArray(remote.claimedMissions) ? remote.claimedMissions : [],
+            todayMealsDone: remote.todayDate === TODAY && Array.isArray(remote.todayMealsDone) ? remote.todayMealsDone : [],
+            todayDate: TODAY,
+            authChosen: true,
+            name: remote.name || user.displayName || 'Jugador',
+            accountEmail: user.email || remote.accountEmail || ''
+          };
+          if (typeof originalSaveState === 'function') originalSaveState();
+          loadBodyInputs();
+          updateSoundBtn();
+          evaluateMissedTrainingDays();
+          renderAll();
+          updateSyncBadge('Progreso cargado de la nube', true);
+          closeModal('auth-modal');
+        } else {
+          appState.authChosen = true;
+          appState.name = user.displayName || appState.name || 'Jugador';
+          appState.accountEmail = user.email || '';
+          if (typeof originalSaveState === 'function') originalSaveState();
+          await pushCloudState();
+          renderAll();
+          closeModal('auth-modal');
+          if (!appState.onboarded) openOnboardingModal();
+        }
+      } catch (err) {
+        updateSyncBadge('Usando caché local', false);
+      }
+    }
+
+    async function initFirebase() {
+      if (typeof __firebase_config === 'undefined') {
+        updateSyncBadge('Modo local activo', false);
+        updateAuthActionBtn();
+        return;
+      }
+      try {
+        const firebaseConfig = JSON.parse(__firebase_config);
+        const app = initializeApp(firebaseConfig);
+        auth = getAuth(app);
+        db = getFirestore(app);
+
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          await signInWithCustomToken(auth, __initial_auth_token);
+        }
+        try { await getRedirectResult(auth); } catch (e) {}
+
+        onAuthStateChanged(auth, async (user) => {
+          currentUser = user;
+          isCloudReady = Boolean(user);
+          updateAuthActionBtn();
+          if (user) await loadFromCloud(user);
+          else updateSyncBadge('Sin sesión en la nube', false);
+        });
+      } catch (e) {
+        updateSyncBadge('Modo local activo', false);
+      }
+    }
+
+    initFirebase();
+  </script>
+</body>
+</html>
